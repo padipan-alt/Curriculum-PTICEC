@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปเกณฑ์การเบิกค่าสอนเกินภาระงาน - วิทยาลัยการอาชีพโพนทอง</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun (สำหรับข้อความทางการไทย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="glass-header text-white py-10 px-6 shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left mb-6 md:mb-0">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
+                    <i class="fa-solid fa-graduation-cap text-4xl text-accent-500"></i>
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">วิทยาลัยการอาชีพโพนทอง</h1>
+                </div>
+                <h2 class="text-xl md:text-2xl font-medium text-brand-100 mt-2">คู่มือเกณฑ์การเบิกค่าสอนเกินภาระงาน (คาบนอก)</h2>
+                <p class="text-sm mt-2 text-blue-200">อ้างอิง: มติที่ประชุม วันที่ 12 ตุลาคม 2569 (ภาคเรียนที่ 2/2569)</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center">
+                <p class="text-sm text-blue-100 mb-1">การตั้งค่าระบบ TAB</p>
+                <div class="flex items-center gap-2 text-green-300 font-semibold">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>อัปเดตข้อมูลล่าสุดแล้ว</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 relative -mt-6 z-20">
+        
+        <!-- Section 1: อัตราและเกณฑ์พื้นฐาน -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- อัตราค่าตอบแทน -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-brand-500">
+                        <i class="fa-solid fa-coins text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">อัตราค่าตอบแทน</h3>
+                </div>
+                <div class="flex-1 grid grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 text-center border border-blue-200">
+                        <p class="text-sm font-semibold text-blue-800 mb-1">ระดับ ปวช.</p>
+                        <p class="text-3xl font-bold text-brand-900">200<span class="text-base font-normal text-gray-600 ml-1">บาท/ชม.</span></p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 text-center border border-purple-200">
+                        <p class="text-sm font-semibold text-purple-800 mb-1">ระดับ ปวส.</p>
+                        <p class="text-3xl font-bold text-purple-900">270<span class="text-base font-normal text-gray-600 ml-1">บาท/ชม.</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- เกณฑ์จำนวนนักศึกษา -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                        <i class="fa-solid fa-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">เกณฑ์ผู้เรียน (ขั้นต่ำต่อห้อง)</h3>
+                </div>
+                <div class="flex-1 space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-gray-500"></i>
+                            <span class="font-medium">ภาคทฤษฎี</span>
+                        </div>
+                        <span class="font-bold text-lg text-gray-800">&ge; 30 คน</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-tools text-gray-500"></i>
+                            <span class="font-medium">ภาคปฏิบัติ</span>
+                        </div>
+                        <span class="font-bold text-lg text-gray-800">&ge; 15 คน</span>
+                    </div>
+                    <div class="text-sm text-red-600 bg-red-50 p-2 rounded flex items-start gap-2">
+                        <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                        <p>กรณีน้อยกว่าเกณฑ์: ให้ยุบรวมห้อง หากไม่ยุบรวมให้เบิกจ่าย "ตามสัดส่วนรายหัว"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: ภาระงานและเพดานการเบิก (ระบบ Tabs) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+            <div class="p-6 pb-0 border-b border-gray-200 bg-gray-50">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fa-solid fa-clipboard-list text-brand-500 mr-2"></i>
+                    ภาระงานขั้นต่ำ และเพดานการเบิกสูงสุด
+                </h3>
+                <!-- Tab Buttons -->
+                <div class="flex flex-wrap gap-2 mb-[-1px]">
+                    <button onclick="openTab('tab1')" id="btn-tab1" class="tab-btn px-6 py-3 rounded-t-lg font-medium bg-white border-t border-l border-r border-gray-200 text-brand-800 border-b-2 border-b-white z-10">
+                        <i class="fa-solid fa-user-tie mr-1"></i> สายบริหาร/หัวหน้างาน
+                    </button>
+                    <button onclick="openTab('tab2')" id="btn-tab2" class="tab-btn px-6 py-3 rounded-t-lg font-medium bg-gray-200 text-gray-600 hover:bg-gray-100">
+                        <i class="fa-solid fa-chalkboard-user mr-1"></i> สายสอนอย่างเดียว
+                    </button>
+                    <button onclick="openTab('tab3')" id="btn-tab3" class="tab-btn px-6 py-3 rounded-t-lg font-medium bg-gray-200 text-gray-600 hover:bg-gray-100">
+                        <i class="fa-solid fa-file-signature mr-1"></i> ครูอัตราจ้าง
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <!-- Tab 1: ข้าราชการ / พนักงานราชการ (หัวหน้างาน) -->
+                <div id="tab1" class="tab-content active">
+                    <div class="mb-4 text-gray-600">กลุ่ม: ข้าราชการ, พนักงานราชการ, ลูกจ้างประจำ ที่ดำรงตำแหน่ง <span class="font-bold text-brand-800">หัวหน้าแผนก / หัวหน้างาน</span></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-brand-50 text-brand-900 border-b-2 border-brand-200">
+                                    <th class="py-3 px-4 rounded-tl-lg">รูปแบบการสอน</th>
+                                    <th class="py-3 px-4">ภาระงานสอนขั้นต่ำ (ชม./สัปดาห์)</th>
+                                    <th class="py-3 px-4 rounded-tr-lg">เบิกเกินภาระงานสูงสุด</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-2"></span>สอน ปวช. อย่างเดียว</td>
+                                    <td class="py-3 px-4 text-lg font-bold text-gray-700">12</td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-purple-500 mr-2"></span>สอน ปวส. อย่างเดียว</td>
+                                    <td class="py-3 px-4 text-lg font-bold text-gray-700">10</td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mr-2"></span>สอนควบ ปวช. และ ปวส.</td>
+                                    <td class="py-3 px-4"><span class="font-bold text-gray-700">ปวช. 8</span> + <span class="font-bold text-gray-700">ปวส. 6</span></td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: ข้าราชการ / พนักงานราชการ (สายสอนอย่างเดียว) -->
+                <div id="tab2" class="tab-content">
+                    <div class="mb-4 text-gray-600">กลุ่ม: ข้าราชการ, พนักงานราชการ, ลูกจ้างประจำ ที่เป็น <span class="font-bold text-brand-800">ครูผู้สอนอย่างเดียว</span></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-brand-50 text-brand-900 border-b-2 border-brand-200">
+                                    <th class="py-3 px-4 rounded-tl-lg">รูปแบบการสอน</th>
+                                    <th class="py-3 px-4">ภาระงานสอนขั้นต่ำ (ชม./สัปดาห์)</th>
+                                    <th class="py-3 px-4 rounded-tr-lg">เบิกเกินภาระงานสูงสุด</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-2"></span>สอน ปวช. อย่างเดียว</td>
+                                    <td class="py-3 px-4 text-lg font-bold text-gray-700">18</td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-purple-500 mr-2"></span>สอน ปวส. อย่างเดียว</td>
+                                    <td class="py-3 px-4 text-lg font-bold text-gray-700">15</td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4 font-medium"><span class="inline-block w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mr-2"></span>สอนควบ ปวช. และ ปวส.</td>
+                                    <td class="py-3 px-4"><span class="font-bold text-gray-700">ปวช. 12</span> + <span class="font-bold text-gray-700">ปวส. 10</span></td>
+                                    <td class="py-3 px-4 font-bold text-brand-600">12 ชม.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: ครูอัตราจ้าง -->
+                <div id="tab3" class="tab-content">
+                    <div class="mb-4 text-gray-600">กลุ่ม: <span class="font-bold text-brand-800">ครูอัตราจ้าง</span> (สิทธิ์การเบิกขึ้นอยู่กับอายุงาน)</div>
+                    
+                    <!-- ภาระงานครูอัตราจ้าง -->
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200 flex flex-wrap gap-6 items-center">
+                        <div class="text-sm font-semibold">ภาระงานขั้นต่ำ (ปวช. / ปวส.)</div>
+                        <div class="flex gap-4">
+                            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm"><span class="text-gray-500">หัวหน้างาน:</span> 12 / 10</span>
+                            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm"><span class="text-gray-500">สายสอน:</span> 18 / 15</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white border-2 border-brand-100 rounded-xl p-5 text-center shadow-sm relative overflow-hidden group hover:border-brand-300 transition">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gray-300"></div>
+                            <h4 class="text-gray-500 font-medium mb-2">อายุงาน 0 - 3 ปี</h4>
+                            <div class="text-4xl font-black text-gray-800 mb-1">6<span class="text-lg text-gray-500 font-normal ml-1">ชม.</span></div>
+                            <p class="text-xs text-gray-400">เพดานสูงสุดต่อสัปดาห์</p>
+                        </div>
+                        
+                        <div class="bg-white border-2 border-brand-200 rounded-xl p-5 text-center shadow-sm relative overflow-hidden group hover:border-brand-400 transition">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-brand-400"></div>
+                            <h4 class="text-brand-700 font-medium mb-2">อายุงาน 4 - 6 ปี</h4>
+                            <div class="text-4xl font-black text-brand-800 mb-1">7<span class="text-lg text-brand-600 font-normal ml-1">ชม.</span></div>
+                            <p class="text-xs text-brand-500">เพดานสูงสุดต่อสัปดาห์</p>
+                        </div>
+
+                        <div class="bg-white border-2 border-brand-300 rounded-xl p-5 text-center shadow-sm relative overflow-hidden group hover:border-brand-500 transition">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-accent-500"></div>
+                            <div class="absolute -right-4 -top-4 w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-star text-accent-500 text-sm mt-2 mr-2"></i>
+                            </div>
+                            <h4 class="text-brand-900 font-medium mb-2">อายุงาน 7 - 9 ปี</h4>
+                            <div class="text-4xl font-black text-brand-900 mb-1">8<span class="text-lg text-brand-700 font-normal ml-1">ชม.</span></div>
+                            <p class="text-xs text-brand-600">เพดานสูงสุดต่อสัปดาห์</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800 flex items-start gap-2">
+                        <i class="fa-solid fa-award text-yellow-600 mt-1"></i>
+                        <div>
+                            <strong>สิทธิพิเศษ (รางวัลระดับชาติ):</strong> ผู้ได้รับรางวัลชนะเลิศระดับชาติ ให้บวกเพดานเพิ่มจากเดิม 1 คาบ (สูงสุดรวมไม่เกิน 12 ชม./สัปดาห์) โดยต้องผ่านความเห็นชอบจากคณะกรรมการสถานศึกษา
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: เงื่อนไขการปฏิบัติอื่นๆ -->
+        <h3 class="text-xl font-bold text-gray-800 mb-4 pl-2 border-l-4 border-accent-500">
+            ระเบียบและเงื่อนไขเพิ่มเติมที่สำคัญ
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- การสอนแทน / สอนชดเชย -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 h-full">
+                <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+                <h4 class="font-bold text-gray-800 mb-2">การสอนแทน / ชดเชย</h4>
+                <ul class="text-sm text-gray-600 space-y-2 list-disc list-outside ml-4">
+                    <li><strong>สอนแทน:</strong> ทำบันทึกก่อน 10.00 น. รวมคาบเบิกต้องไม่เกิน 12 ชม./สัปดาห์ และไม่เกินสิทธิผู้สอนเดิม</li>
+                    <li><strong>สอนชดเชย (ไปราชการ):</strong> ทำบันทึกก่อนไป หรือทำย้อนหลังภายใน 3 วัน รายงานผลภายใน 1 สัปดาห์</li>
+                    <li><span class="text-red-600">ต้องมีการสอนจริง</span> จึงจะอนุญาตให้เบิกค่าสอนได้</li>
+                </ul>
+            </div>
+
+            <!-- โครงงานและออนไลน์ -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 h-full">
+                <div class="w-10 h-10 rounded-lg bg-teal-100 text-teal-600 flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h4 class="font-bold text-gray-800 mb-2">วิชาโครงงาน & ออนไลน์</h4>
+                <ul class="text-sm text-gray-600 space-y-2 list-disc list-outside ml-4">
+                    <li><strong>โครงงาน (4 หน่วยกิต):</strong> ให้นับเป็นภาระงานสอน 4 ชม./สัปดาห์ ต่อ 1 ห้องเรียน</li>
+                    <li><strong>สอนออนไลน์:</strong> (กรณีวิทยาลัยประกาศ) ให้จัดทำรายงานการสอนเมื่อสอนเสร็จ และเสนออนุมัติในสัปดาห์ถัดไป</li>
+                </ul>
+            </div>
+
+            <!-- ทวิภาคี และ ฝึกงาน -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 h-full relative overflow-hidden">
+                <div class="absolute -right-2 -bottom-2 opacity-5 text-6xl">
+                    <i class="fa-solid fa-industry"></i>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4 relative z-10">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h4 class="font-bold text-gray-800 mb-2 relative z-10">ทวิภาคี / ฝึกงาน</h4>
+                <ul class="text-sm text-gray-600 space-y-2 list-disc list-outside ml-4 relative z-10">
+                    <li>นำมาคิดเป็นคาบสอนในเวลาได้ (รวมการสอน/นิเทศที่นร.อยู่สถานประกอบการ)</li>
+                    <li><span class="font-semibold text-red-600">ไม่อนุญาต</span> ให้สอนชดเชย หรือนิเทศออนไลน์ (ในกรณี วันลา/วันหยุด/ไปราชการ) อย่างเด็ดขาด ระบบ TAB จะทำการล็อคการเบิก</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Section 4: ระบบค้นหาและกรองข้อมูล (โดยเฉพาะเงื่อนไขรายหัว) -->
+        <div class="mt-12 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800 border-l-4 border-blue-500 pl-2">
+                    ค้นหาและกรองเงื่อนไขการเบิกทั้งหมด
+                </h3>
+                <div class="relative mt-4 md:mt-0 w-full md:w-1/3">
+                    <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="searchInput" onkeyup="filterRules()" placeholder="ค้นหาเงื่อนไข เช่น รายหัว, ทฤษฎี, ปฏิบัติ, ชดเชย..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition shadow-sm">
+                </div>
+            </div>
+
+            <!-- กรองข้อมูล (Cards) -->
+            <div id="rulesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Card: รายหัว ทฤษฎี -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-blue-500 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-book-open text-blue-500 mr-2"></i>เงื่อนไขรายหัว: ภาคทฤษฎี</h4>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">รายหัว</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">กรณีนักศึกษา <strong>ไม่ครบ 30 คน</strong> และไม่สามารถยุบรวมห้องได้</p>
+                    <div class="bg-gray-50 p-3 rounded text-sm text-gray-700 font-mono">
+                        สูตร: (จำนวน นศ.จริง &div; 30) &times; จำนวนชั่วโมง &times; อัตราเบิก
+                    </div>
+                </div>
+
+                <!-- Card: รายหัว ปฏิบัติ -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-green-500 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-tools text-green-500 mr-2"></i>เงื่อนไขรายหัว: ภาคปฏิบัติ</h4>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">รายหัว</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">กรณีนักศึกษา <strong>ไม่ครบ 15 คน</strong> และไม่สามารถยุบรวมห้องได้</p>
+                    <div class="bg-gray-50 p-3 rounded text-sm text-gray-700 font-mono">
+                        สูตร: (จำนวน นศ.จริง &div; 15) &times; จำนวนชั่วโมง &times; อัตราเบิก
+                    </div>
+                </div>
+
+                <!-- Card: เด็กครบเกณฑ์ -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-gray-400 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-check-circle text-gray-500 mr-2"></i>จำนวนเด็กครบตามเกณฑ์</h4>
+                        <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">ปกติ</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        ทฤษฎี 30 คนขึ้นไป หรือ ปฏิบัติ 15 คนขึ้นไป <strong>สามารถเบิกเงินเกินภาระงานได้เต็มจำนวน</strong> ตามอัตรา (ปวช. 200 บ./ ปวส. 270 บ.)
+                    </p>
+                </div>
+
+                <!-- Card: โครงงาน -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-purple-500 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-lightbulb text-purple-500 mr-2"></i>รายวิชาโครงงาน</h4>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">โครงงาน</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        รายวิชาโครงงานพัฒนาสมรรถนะวิชาชีพ (4 หน่วยกิต) ให้นับเป็นภาระงานสอน <strong>4 ชั่วโมง/สัปดาห์</strong> ต่อ 1 ห้องเรียน
+                    </p>
+                </div>
+
+                <!-- Card: สอนแทน / ชดเชย -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-orange-500 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-user-clock text-orange-500 mr-2"></i>การสอนแทน / สอนชดเชย</h4>
+                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">ลา/ราชการ</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        ต้องสอนจริงเท่านั้น นำคาบมาเบิกรวมต้อง <strong>ไม่เกิน 12 ชม./สัปดาห์</strong> และสิทธิ์ที่ดึงมาต้องไม่เกินสิทธิ์ของครูผู้สอนเดิม
+                    </p>
+                </div>
+
+                <!-- Card: อัตราจ้าง รางวัล -->
+                <div class="rule-card bg-white p-5 rounded-xl shadow-sm border border-l-4 border-l-yellow-500 border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800"><i class="fa-solid fa-trophy text-yellow-500 mr-2"></i>ครูอัตราจ้าง (รางวัลระดับชาติ)</h4>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">สิทธิพิเศษ</span>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        ผู้ได้รับรางวัลชนะเลิศระดับชาติ ให้ <strong>เพิ่มคาบเบิก 1 คาบ/สัปดาห์</strong> แต่รวมแล้วต้องไม่เกิน 12 ชม. (ต้องผ่านบอร์ดสถานศึกษา)
+                    </p>
+                </div>
+            </div>
+
+            <!-- แจ้งเตือนเมื่อไม่พบข้อมูล -->
+            <div id="noResultMsg" class="hidden text-center py-8 text-gray-500">
+                <i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i>
+                <p>ไม่พบเงื่อนไขที่ตรงกับคำค้นหาของคุณ</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm mt-8">
+        <p>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ ฝ่ายวิชาการ</p>
+        <p class="mt-1">วิทยาลัยการอาชีพโพนทอง | ข้อมูล ณ วันที่ 12 ตุลาคม 2569</p>
+    </footer>
+
+    <!-- JavaScript for Tabs -->
+    <script>
+        // ฟังก์ชันค้นหาและกรองการ์ดเงื่อนไข
+        function filterRules() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.rule-card');
+            let hasVisibleCard = false;
+
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = 'block';
+                    hasVisibleCard = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // แสดงข้อความ "ไม่พบข้อมูล" ถ้าไม่มีการ์ดไหนแสดงเลย
+            document.getElementById('noResultMsg').style.display = hasVisibleCard ? 'none' : 'block';
+        }
+
+        function openTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Reset all buttons style
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-white', 'text-brand-800', 'border-t', 'border-l', 'border-r', 'border-gray-200', 'border-b-2', 'border-b-white', 'z-10');
+                el.classList.add('bg-gray-200', 'text-gray-600');
+            });
+
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+
+            // Update active button style
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-gray-200', 'text-gray-600');
+            activeBtn.classList.add('bg-white', 'text-brand-800', 'border-t', 'border-l', 'border-r', 'border-gray-200', 'border-b-2', 'border-b-white', 'z-10');
+        }
+    </script>
+</body>
+</html>
