@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบติดตามสถานะการส่งเอกสารเบิกค่าภาระงานสอน | วิทยาลัยการอาชีพโพนทอง</title>
+    <title>ติดตามสถานะการส่งเอกสารเบิกค่าภาระงานสอน (สัปดาห์ที่ 1–4) | วิทยาลัยการอาชีพโพนทอง</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt & Sarabun -->
+    <!-- Google Fonts: Kanit & Prompt -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -18,23 +18,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
-                        sarabun: ['Sarabun', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            50: '#f0f4f8',
-                            100: '#d9e2ec',
-                            200: '#bcccdc',
-                            300: '#9fb3c8',
-                            400: '#829ab1',
-                            500: '#627d98',
-                            600: '#486581',
-                            700: '#334e68',
-                            800: '#243b53',
-                            900: '#102a43',
-                            950: '#0a1929',
-                        }
+                        sans: ['Kanit', 'Prompt', 'sans-serif'],
+                        kanit: ['Kanit', 'sans-serif'],
+                        prompt: ['Prompt', 'sans-serif'],
                     }
                 }
             }
@@ -42,18 +28,18 @@
     </script>
     <style>
         body {
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Kanit', 'Prompt', sans-serif;
+            background: radial-gradient(circle at top left, #eef2ff 0%, #f8fafc 45%, #fdf2f8 100%);
         }
-        .glass-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+        .vibrant-header {
+            background: linear-gradient(125deg, #4f46e5 0%, #7c3aed 48%, #db2777 100%);
         }
         .card-hover {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .card-hover:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px -10px rgba(79, 70, 229, 0.16);
         }
         @keyframes spin-slow {
             from { transform: rotate(0deg); }
@@ -71,19 +57,21 @@
             background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: #c4b5fd;
+            border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #8b5cf6;
         }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Top Navigation / Hero Header -->
-    <header class="glass-header text-white shadow-lg relative overflow-hidden">
-        <!-- Decorative Background Pattern -->
+    <!-- Top Navigation / Vibrant Hero Header -->
+    <header class="vibrant-header text-white shadow-xl relative overflow-hidden">
+        <!-- Decorative Glowing Orbs & Pattern -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-300/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
         <div class="absolute inset-0 opacity-10 pointer-events-none">
             <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -98,23 +86,25 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                 <!-- Title & Organization -->
-                <div class="space-y-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-blue-100 text-xs sm:text-sm font-medium">
-                        <i data-lucide="building-2" class="w-4 h-4 text-amber-300"></i>
-                        <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ วิทยาลัยการอาชีพโพนทอง</span>
+                <div class="space-y-2.5">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-medium shadow-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                        <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้</span>
+                        <span class="opacity-60">•</span>
+                        <span class="text-amber-200 font-semibold">วิทยาลัยการอาชีพโพนทอง</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
-                        ระบบติดตามสถานะการส่งเอกสาร<br class="sm:hidden">เบิกค่าภาระงานสอน <span class="text-amber-300">(สัปดาห์ที่ 1–4)</span>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-sm">
+                        ติดตามสถานะการส่งเอกสารเบิกค่าภาระงานสอน <span class="text-amber-300">(สัปดาห์ที่ 1–4)</span>
                     </h1>
                     
                     <!-- Sync Status Indicator -->
-                    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm text-blue-100">
-                        <div id="sync-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900/40 border border-white/10">
-                            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm text-white/95">
+                        <div id="sync-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/30 backdrop-blur-sm border border-white/20">
+                            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span>
                             <span id="sync-status-text">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</span>
                         </div>
-                        <span id="last-updated-time" class="text-blue-200/80 flex items-center gap-1">
-                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        <span id="last-updated-time" class="text-white/90 flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-200"></i>
                             <span>อัปเดตล่าสุด: -</span>
                         </span>
                     </div>
@@ -122,18 +112,18 @@
 
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                    <button id="btn-refresh" onclick="fetchSheetData(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-semibold text-sm shadow-md shadow-amber-950/20 transition-all cursor-pointer">
+                    <button id="btn-refresh" onclick="fetchSheetData(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 active:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg shadow-fuchsia-950/25 transition-all cursor-pointer">
                         <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>รีเฟรชข้อมูลล่าสุด (Live Sync)</span>
+                        <span>รีเฟรชข้อมูลสด</span>
                     </button>
 
-                    <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-medium text-sm backdrop-blur-sm transition-all">
+                    <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/35 font-medium text-sm backdrop-blur-md shadow-sm transition-all">
                         <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i>
                         <span>เปิด Google Sheets</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-75"></i>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-85"></i>
                     </a>
 
-                    <button onclick="toggleHelpModal(true)" title="วิธีตั้งค่าการแชร์ Google Sheets" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100 border border-white/15 transition-all cursor-pointer">
+                    <button onclick="toggleHelpModal(true)" title="วิธีตั้งค่าการแชร์ Google Sheets" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all cursor-pointer">
                         <i data-lucide="help-circle" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -142,16 +132,18 @@
     </header>
 
     <!-- Offline / Fallback Alert Banner (Hidden by default) -->
-    <div id="fallback-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900">
+    <div id="fallback-banner" class="hidden bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-b border-amber-200 text-amber-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm">
             <div class="flex items-center gap-2.5">
-                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                <span class="w-7 h-7 rounded-lg bg-amber-400/30 text-amber-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </span>
                 <span>
-                    <strong>โหมดข้อมูลสำรอง (Offline/Fallback):</strong> ไม่สามารถดึงข้อมูลสดจาก Google Sheets ได้ในขณะนี้ (อาจเกิดจากยังไม่ได้เปิดแชร์สาธารณะ)
+                    <strong>โหมดข้อมูลสำรองอัตโนมัติ:</strong> กำลังแสดงข้อมูลเริ่มต้นครบทั้ง 12 แผนกวิชา (หากชีตยังตั้งค่าสิทธิ์เป็นส่วนตัว สามารถกดดูวิธีเปิดแชร์ลิงก์ได้ทันที)
                 </span>
             </div>
-            <button onclick="toggleHelpModal(true)" class="text-amber-800 underline font-semibold hover:text-amber-950 shrink-0 cursor-pointer">
-                ดูวิธีตั้งค่าสิทธิ์การเข้าถึง &rarr;
+            <button onclick="toggleHelpModal(true)" class="text-rose-600 underline font-semibold hover:text-rose-700 shrink-0 cursor-pointer">
+                วิธีเปิดแชร์ Google Sheets &rarr;
             </button>
         </div>
     </div>
@@ -159,112 +151,135 @@
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-        <!-- KPI Summary Cards -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Card 1: Total -->
-            <div onclick="setStatusFilter('all')" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
-                <div class="flex items-center justify-between">
+        <!-- KPI Summary Cards (4 Vibrant Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Card 1: Total Departments (Vibrant Sky / Indigo Blue) -->
+            <div onclick="setStatusFilter('all')" class="bg-white rounded-2xl p-5 border-2 border-sky-200/90 shadow-md shadow-sky-500/5 card-hover cursor-pointer relative overflow-hidden group">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-500 to-indigo-600"></div>
+                <div class="flex items-center justify-between pt-1">
                     <div>
-                        <p class="text-sm font-medium text-slate-500">แผนกวิชาทั้งหมด</p>
-                        <p id="kpi-total" class="text-3xl font-bold text-slate-900 mt-1">12</p>
+                        <p class="text-sm font-semibold text-sky-700">แผนกวิชาทั้งหมด</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <p id="kpi-total" class="text-4xl font-bold text-slate-900">12</p>
+                            <span class="text-sm font-medium text-sky-600">แผนก</span>
+                        </div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <i data-lucide="layers" class="w-6 h-6"></i>
                     </div>
                 </div>
-                <div class="mt-3 flex items-center text-xs text-slate-400">
-                    <span>คลิกเพื่อแสดงทุกแผนกวิชา</span>
+                <div class="mt-3.5 flex items-center justify-between text-xs font-medium text-sky-600 bg-sky-50 px-2.5 py-1 rounded-lg">
+                    <span>คลิกดูทุกแผนกวิชา</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
 
-            <!-- Card 2: Completed -->
-            <div onclick="setStatusFilter('completed')" class="bg-white rounded-2xl p-5 border border-emerald-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
-                <div class="flex items-center justify-between">
+            <!-- Card 2: Completed (Vibrant Emerald Green + Progress Bar) -->
+            <div onclick="setStatusFilter('completed')" class="bg-white rounded-2xl p-5 border-2 border-emerald-200/90 shadow-md shadow-emerald-500/5 card-hover cursor-pointer relative overflow-hidden group">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-400 to-teal-600"></div>
+                <div class="flex items-center justify-between pt-1">
                     <div>
-                        <p class="text-sm font-medium text-emerald-700">ส่งเอกสารครบแล้ว</p>
+                        <p class="text-sm font-semibold text-emerald-700">ส่งเอกสารครบแล้ว</p>
                         <div class="flex items-baseline gap-2 mt-1">
-                            <p id="kpi-completed" class="text-3xl font-bold text-emerald-600">1</p>
-                            <span id="kpi-completed-pct" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">8.3%</span>
+                            <p id="kpi-completed" class="text-4xl font-bold text-emerald-600">1</p>
+                            <span id="kpi-completed-pct" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">8.3%</span>
                         </div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <i data-lucide="check-circle-2" class="w-6 h-6"></i>
                     </div>
                 </div>
-                <div class="mt-3 flex items-center text-xs text-emerald-600/80">
-                    <span>ตรวจสอบเอกสารเรียบร้อย</span>
+                <!-- Emerald Progress Bar inside Card 2 -->
+                <div class="mt-3.5 space-y-1">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700">
+                        <span>ความคืบหน้า</span>
+                        <span id="kpi-progress-label">1/12 แผนก</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden">
+                        <div id="kpi-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-700 ease-out" style="width: 8.33%;"></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Card 3: In Progress / Other -->
-            <div onclick="setStatusFilter('inprogress')" class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
-                <div class="flex items-center justify-between">
+            <!-- Card 3: In Progress / Awaiting Review (Vibrant Amber / Orange) -->
+            <div onclick="setStatusFilter('inprogress')" class="bg-white rounded-2xl p-5 border-2 border-amber-200/90 shadow-md shadow-amber-500/5 card-hover cursor-pointer relative overflow-hidden group">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+                <div class="flex items-center justify-between pt-1">
                     <div>
-                        <p class="text-sm font-medium text-amber-700">อยู่ระหว่างดำเนินการ / แก้ไข</p>
-                        <p id="kpi-inprogress" class="text-3xl font-bold text-amber-600 mt-1">0</p>
+                        <p class="text-sm font-semibold text-amber-700">กำลังดำเนินการ / รอตรวจสอบ</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <p id="kpi-inprogress" class="text-4xl font-bold text-amber-600">0</p>
+                            <span class="text-sm font-medium text-amber-600">แผนก</span>
+                        </div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <i data-lucide="clock-4" class="w-6 h-6"></i>
                     </div>
                 </div>
-                <div class="mt-3 flex items-center text-xs text-amber-600/80">
-                    <span>ส่งไม่ครบ / รอตรวจสอบ / แก้ไข</span>
+                <div class="mt-3.5 flex items-center justify-between text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">
+                    <span>ส่งไม่ครบ / รอตรวจ / แก้ไข</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
 
-            <!-- Card 4: Pending / No Status -->
-            <div onclick="setStatusFilter('pending')" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
-                <div class="flex items-center justify-between">
+            <!-- Card 4: Pending / No Status (Vibrant Coral / Rose Pink) -->
+            <div onclick="setStatusFilter('pending')" class="bg-white rounded-2xl p-5 border-2 border-rose-200/90 shadow-md shadow-rose-500/5 card-hover cursor-pointer relative overflow-hidden group">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rose-500 to-pink-500"></div>
+                <div class="flex items-center justify-between pt-1">
                     <div>
-                        <p class="text-sm font-medium text-slate-600">ยังไม่มีสถานะ / ยังไม่ส่ง</p>
-                        <p id="kpi-pending" class="text-3xl font-bold text-slate-700 mt-1">11</p>
+                        <p class="text-sm font-semibold text-rose-700">ยังไม่มีสถานะ / ยังไม่ส่ง</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <p id="kpi-pending" class="text-4xl font-bold text-rose-600">11</p>
+                            <span class="text-sm font-medium text-rose-500">แผนก</span>
+                        </div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="file-question" class="w-6 h-6"></i>
+                    <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 text-white shadow-md shadow-rose-500/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-warning" class="w-6 h-6"></i>
                     </div>
                 </div>
-                <div class="mt-3 flex items-center text-xs text-slate-400">
-                    <span>รอการส่งเอกสารจากแผนกวิชา</span>
+                <div class="mt-3.5 flex items-center justify-between text-xs font-medium text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">
+                    <span>รอส่งเอกสารสัปดาห์ที่ 1–4</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
         </section>
 
-        <!-- Overall Progress Bar Section -->
-        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <!-- Overall Progress Bar Banner -->
+        <section class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-indigo-100 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-blue-900 text-white flex items-center justify-center">
-                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h2 class="text-base font-semibold text-slate-900">ความคืบหน้าการส่งเอกสารภาพรวมของวิทยาลัย</h2>
-                        <p class="text-xs text-slate-500">คำนวณจากสัดส่วนแผนกวิชาที่สถานะ "ส่งเอกสารครบ"</p>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">ความคืบหน้าการส่งเอกสารเบิกค่าภาระงานสอน (สัปดาห์ที่ 1–4)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">คำนวณจากจำนวนแผนกวิชาที่ส่งเอกสารครบถ้วนเรียบร้อยแล้ว</p>
                     </div>
                 </div>
-                <div class="flex items-baseline gap-1.5 self-end sm:self-center">
-                    <span id="progress-text-count" class="text-sm font-medium text-slate-600">1 จาก 12 แผนก</span>
-                    <span id="progress-text-percent" class="text-2xl font-bold text-blue-900">8.3%</span>
+                <div class="flex items-baseline gap-2 self-end sm:self-center">
+                    <span id="progress-text-count" class="text-sm font-semibold text-slate-600">1 จาก 12 แผนก</span>
+                    <span id="progress-text-percent" class="text-2xl sm:text-3xl font-bold text-emerald-600">8.3%</span>
                 </div>
             </div>
-            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
-                <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-700 ease-out" style="width: 8.33%;"></div>
+            <div class="w-full h-4 bg-emerald-100/80 rounded-full overflow-hidden p-0.5 border border-emerald-200/70">
+                <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500 transition-all duration-700 ease-out shadow-sm" style="width: 8.33%;"></div>
             </div>
         </section>
 
         <!-- Controls: Search, Filter Pills, Sort & View Toggle -->
-        <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <section class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-indigo-100 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <!-- Search Input -->
                 <div class="relative flex-grow max-w-md">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <i data-lucide="search" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input 
                         type="text" 
                         id="search-input" 
                         oninput="handleFilterChange()"
-                        placeholder="ค้นหาชื่อแผนกวิชา หรือหมายเหตุ..." 
-                        class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                        placeholder="ค้นหาชื่อแผนกวิชา สถานะ หรือหมายเหตุ..." 
+                        class="w-full pl-10 pr-9 py-2.5 bg-indigo-50/50 border border-indigo-200/80 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500 focus:bg-white transition-all"
                     >
-                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer">
                         <i data-lucide="x-circle" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -273,41 +288,41 @@
                 <div class="flex flex-wrap items-center gap-2.5">
                     <!-- Sort Select -->
                     <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
-                        <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-500"></i>
+                        <i data-lucide="arrow-up-down" class="w-4 h-4 text-violet-600"></i>
                         <select id="sort-select" onchange="handleFilterChange()" class="bg-transparent text-sm font-medium text-slate-700 focus:outline-none cursor-pointer pr-1">
-                            <option value="id-asc">เรียงตามรหัส (1 - 12)</option>
+                            <option value="id-asc">เรียงตามลำดับ (1 - 12)</option>
                             <option value="status-completed">ส่งเอกสารครบขึ้นก่อน</option>
-                            <option value="status-pending">ยังไม่ส่งขึ้นก่อน</option>
+                            <option value="status-pending">ยังไม่มีสถานะขึ้นก่อน</option>
                         </select>
                     </div>
 
                     <!-- View Toggle -->
-                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
-                        <button id="view-grid-btn" onclick="switchView('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer">
+                    <div class="inline-flex rounded-xl bg-indigo-50 p-1 border border-indigo-200/70">
+                        <button id="view-grid-btn" onclick="switchView('grid')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition-all cursor-pointer">
                             <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                            <span>การ์ด</span>
+                            <span>มุมมองการ์ด</span>
                         </button>
-                        <button id="view-table-btn" onclick="switchView('table')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                        <button id="view-table-btn" onclick="switchView('table')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-700 transition-all cursor-pointer">
                             <i data-lucide="table" class="w-4 h-4"></i>
-                            <span>ตาราง</span>
+                            <span>มุมมองตาราง</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Status Filter Tabs -->
-            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
-                <span class="text-xs font-medium text-slate-400 mr-1">กรองสถานะ:</span>
-                <button data-filter="all" onclick="setStatusFilter('all')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-900 text-white shadow-sm transition-all cursor-pointer">
+            <!-- Vibrant Status Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <span class="text-xs sm:text-sm font-medium text-slate-500 mr-1">กรองสถานะ:</span>
+                <button data-filter="all" onclick="setStatusFilter('all')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition-all cursor-pointer">
                     ทั้งหมด (<span id="count-all">12</span>)
                 </button>
-                <button data-filter="completed" onclick="setStatusFilter('completed')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                <button data-filter="completed" onclick="setStatusFilter('completed')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer">
                     ส่งเอกสารครบ (<span id="count-completed">1</span>)
                 </button>
-                <button data-filter="inprogress" onclick="setStatusFilter('inprogress')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
-                    อยู่ระหว่างดำเนินการ (<span id="count-inprogress">0</span>)
+                <button data-filter="inprogress" onclick="setStatusFilter('inprogress')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-all cursor-pointer">
+                    กำลังดำเนินการ (<span id="count-inprogress">0</span>)
                 </button>
-                <button data-filter="pending" onclick="setStatusFilter('pending')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                <button data-filter="pending" onclick="setStatusFilter('pending')" class="filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer">
                     ยังไม่มีสถานะ (<span id="count-pending">11</span>)
                 </button>
             </div>
@@ -316,21 +331,21 @@
         <!-- Data Display Container -->
         <section id="data-container">
             <!-- Grid View -->
-            <div id="grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div id="grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
                 <!-- Cards injected via JS -->
             </div>
 
             <!-- Table View (Hidden by default) -->
-            <div id="table-view" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div id="table-view" class="hidden bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+                            <tr class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 text-white text-xs sm:text-sm tracking-wide">
                                 <th class="py-3.5 px-4 font-semibold w-16 text-center">ลำดับ</th>
                                 <th class="py-3.5 px-4 font-semibold">แผนกวิชา</th>
                                 <th class="py-3.5 px-4 font-semibold">สถานะการส่งเอกสาร</th>
                                 <th class="py-3.5 px-4 font-semibold">หมายเหตุ</th>
-                                <th class="py-3.5 px-4 font-semibold w-36 text-right">อัปเดตล่าสุด</th>
+                                <th class="py-3.5 px-4 font-semibold w-40 text-right">อัปเดตข้อมูล</th>
                             </tr>
                         </thead>
                         <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
@@ -341,13 +356,13 @@
             </div>
 
             <!-- Empty Search Result State -->
-            <div id="empty-state" class="hidden bg-white rounded-2xl p-12 border border-slate-200/80 text-center space-y-3">
-                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+            <div id="empty-state" class="hidden bg-white rounded-2xl p-12 border border-indigo-100 text-center space-y-3 shadow-sm">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mx-auto">
                     <i data-lucide="search-x" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-slate-800">ไม่พบข้อมูลแผนกวิชาที่ค้นหา</h3>
-                <p class="text-sm text-slate-500 max-w-md mx-auto">ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองสถานะเพื่อแสดงข้อมูลแผนกวิชาทั้งหมด</p>
-                <button onclick="resetAllFilters()" class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-900 text-white text-sm font-medium hover:bg-blue-800 transition-all cursor-pointer">
+                <h3 class="text-lg font-bold text-slate-800">ไม่พบข้อมูลแผนกวิชาที่ค้นหา</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto">ลองเปลี่ยนคำค้นหา หรือกดปุ่มด้านล่างเพื่อแสดงข้อมูลครบทั้ง 12 แผนกวิชา</p>
+                <button onclick="resetAllFilters()" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:opacity-95 shadow-sm transition-all cursor-pointer">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span>แสดงข้อมูลทั้งหมด</span>
                 </button>
@@ -357,49 +372,44 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-blue-800"></span>
-                <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ วิทยาลัยการอาชีพโพนทอง</span>
+    <footer class="bg-white/90 backdrop-blur-sm border-t border-indigo-100 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500"></span>
+                <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ • วิทยาลัยการอาชีพโพนทอง</span>
             </div>
             <div class="flex items-center gap-4">
-                <span>ซิงค์ข้อมูลอัตโนมัติจาก Google Sheets</span>
-                <button onclick="toggleHelpModal(true)" class="text-blue-700 hover:underline font-medium cursor-pointer">คู่มือการเชื่อมต่อชีต</button>
+                <span>เชื่อมต่อข้อมูล Google Sheets (A1:E15)</span>
+                <button onclick="toggleHelpModal(true)" class="text-indigo-600 hover:text-violet-700 hover:underline font-semibold cursor-pointer">คู่มือการเชื่อมต่อชีต</button>
             </div>
         </div>
     </footer>
 
     <!-- Help / Google Sheets Sharing Instructions Modal -->
     <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-indigo-100 overflow-hidden">
+            <div class="vibrant-header text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="share-2" class="w-5 h-5 text-amber-400"></i>
-                    <h3 class="font-semibold text-base sm:text-lg">วิธีตั้งค่า Google Sheets ให้ซิงค์ข้อมูลสด</h3>
+                    <i data-lucide="share-2" class="w-5 h-5 text-amber-300"></i>
+                    <h3 class="font-bold text-base sm:text-lg">วิธีตั้งค่า Google Sheets ให้ซิงค์ข้อมูลสด</h3>
                 </div>
-                <button onclick="toggleHelpModal(false)" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer">
+                <button onclick="toggleHelpModal(false)" class="text-white/80 hover:text-white p-1 rounded-lg transition-colors cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed">
-                <p>เพื่อให้หน้าเว็บ Dashboard สามารถดึงข้อมูลล่าสุดจากไฟล์ Google Sheets ได้โดยอัตโนมัติ ผู้ดูแลไฟล์ต้องเปิดสิทธิ์การเข้าถึงแบบอ่านอย่างเดียวตามขั้นตอนดังนี้:</p>
+                <p>เพื่อให้หน้าเว็บ Dashboard สามารถดึงข้อมูลสดจากไฟล์ Google Sheets ได้อัตโนมัติ กรุณาตั้งค่าสิทธิ์การเข้าถึงตามขั้นตอนดังนี้:</p>
                 
-                <ol class="space-y-3 list-decimal list-inside bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-slate-700">
-                    <li>เปิดไฟล์ <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" class="text-blue-700 font-semibold underline">Google Sheets ต้นฉบับ</a></li>
-                    <li>คลิกปุ่ม <strong class="text-slate-900">"แชร์" (Share)</strong> สีเขียวบริเวณมุมขวาบน</li>
-                    <li>ในหัวข้อ <strong>"การเข้าถึงทั่วไป" (General access)</strong> ให้เปลี่ยนจาก <em>"จำกัด" (Restricted)</em> เป็น <strong class="text-emerald-700">"ทุกคนที่มีลิงก์" (Anyone with the link)</strong></li>
-                    <li>ตรวจสอบสิทธิ์ด้านขวาให้เป็น <strong class="text-slate-900">"ผู้มีสิทธิ์อ่าน" (Viewer)</strong> เพื่อความปลอดภัยของข้อมูล</li>
-                    <li>กด <strong>"เสร็จสิ้น" (Done)</strong> แล้วกลับมาที่หน้าเว็บนี้ จากนั้นกดปุ่ม <strong>"รีเฟรชข้อมูลล่าสุด (Live Sync)"</strong></li>
+                <ol class="space-y-2.5 list-decimal list-inside bg-indigo-50/70 p-4 rounded-xl border border-indigo-100 text-slate-700">
+                    <li>เปิดไฟล์ <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" class="text-indigo-600 font-semibold underline">Google Sheets ต้นฉบับ</a></li>
+                    <li>คลิกปุ่ม <strong class="text-slate-900">"แชร์" (Share)</strong> มุมขวาบน</li>
+                    <li>เปลี่ยนการเข้าถึงทั่วไปเป็น <strong class="text-emerald-600">"ทุกคนที่มีลิงก์" (Anyone with the link)</strong></li>
+                    <li>เลือกสิทธิ์เป็น <strong class="text-slate-900">"ผู้มีสิทธิ์อ่าน" (Viewer)</strong> แล้วกด <strong>"เสร็จสิ้น"</strong></li>
+                    <li>กลับมาที่หน้าเว็บนี้แล้วกดปุ่ม <strong class="text-indigo-700">"รีเฟรชข้อมูลสด"</strong></li>
                 </ol>
-
-                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50 text-blue-900 text-xs">
-                    <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
-                    <span>เมื่อตั้งค่าเรียบร้อยแล้ว ทุกครั้งที่มีการแก้ไขสถานะ หมายเหตุ หรือวันที่ในชีต หน้าเว็บนี้จะอัปเดตข้อมูลตามทันทีที่กดรีเฟรชหรือเปิดหน้าเว็บใหม่</span>
-                </div>
             </div>
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-                <button onclick="toggleHelpModal(false)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors cursor-pointer">
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="toggleHelpModal(false)" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white text-sm font-semibold transition-all cursor-pointer">
                     เข้าใจแล้ว
                 </button>
             </div>
@@ -408,12 +418,14 @@
 
     <!-- Application Logic -->
     <script>
-        // Google Sheets Configuration
+        // Google Sheets Configuration (ID, gid=0, Range A1:E15)
         const SHEET_ID = '1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY';
         const SHEET_GID = '0';
-        const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
+        const SHEET_RANGE = 'A1:E15';
+        const GVIZ_JSON_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&range=${SHEET_RANGE}`;
+        const CSV_EXPORT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
 
-        // Fallback Initial Data (ครบทั้ง 12 แผนกวิชา)
+        // Fallback Initial Data (ครบทั้ง 12 แผนกวิชาตามโครงสร้างชีตจริง)
         const FALLBACK_DATA = [
             { id: 1, department: 'การตลาด', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
             { id: 2, department: 'การบัญชี', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
@@ -466,11 +478,10 @@
             if (s.includes('ครบ') || s.includes('เรียบร้อย') || s.includes('ผ่าน') || s.includes('สำเร็จ')) {
                 return 'completed';
             }
-            // Any other status (e.g. ส่งไม่ครบ, รอตรวจสอบ, แก้ไข, อยู่ระหว่างดำเนินการ)
             return 'inprogress';
         }
 
-        // Get Visual Badge Config for Status
+        // Get Vibrant Badge & Accent Config for Status
         function getStatusConfig(statusStr) {
             const category = categorizeStatus(statusStr);
             const displayLabel = (statusStr && statusStr.trim() !== '') ? statusStr.trim() : 'ยังไม่มีสถานะ';
@@ -479,36 +490,101 @@
                 return {
                     category,
                     label: displayLabel,
-                    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 ring-1 ring-emerald-500/20',
+                    badgeClass: 'bg-emerald-100/90 text-emerald-800 border-emerald-300',
                     dotClass: 'bg-emerald-500',
-                    borderTopClass: 'border-t-4 border-t-emerald-500',
-                    icon: 'check-circle-2',
-                    iconColor: 'text-emerald-600'
+                    accentBarClass: 'bg-gradient-to-r from-emerald-400 to-teal-500',
+                    numBadgeClass: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white',
+                    icon: 'check-circle-2'
                 };
             } else if (category === 'inprogress') {
                 return {
                     category,
                     label: displayLabel,
-                    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200 ring-1 ring-amber-500/20',
+                    badgeClass: 'bg-amber-100/90 text-amber-800 border-amber-300',
                     dotClass: 'bg-amber-500 animate-pulse',
-                    borderTopClass: 'border-t-4 border-t-amber-500',
-                    icon: 'clock',
-                    iconColor: 'text-amber-600'
+                    accentBarClass: 'bg-gradient-to-r from-amber-400 to-orange-500',
+                    numBadgeClass: 'bg-gradient-to-br from-amber-400 to-orange-500 text-white',
+                    icon: 'clock'
                 };
             } else {
                 return {
                     category,
                     label: displayLabel,
-                    badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
-                    dotClass: 'bg-slate-400',
-                    borderTopClass: 'border-t-4 border-t-slate-300',
-                    icon: 'minus-circle',
-                    iconColor: 'text-slate-400'
+                    badgeClass: 'bg-rose-100/90 text-rose-700 border-rose-200',
+                    dotClass: 'bg-rose-500',
+                    accentBarClass: 'bg-gradient-to-r from-rose-400 to-pink-500',
+                    numBadgeClass: 'bg-gradient-to-br from-rose-500 to-pink-500 text-white',
+                    icon: 'alert-circle'
                 };
             }
         }
 
-        // Fetch Live Data from Google Sheets Visualization API
+        // Parse rows into structured department objects
+        function normalizeRowsToDepartments(rawRows) {
+            const parsedDepartments = [];
+            rawRows.forEach((cols) => {
+                const col0 = (cols[0] || '').trim();
+                const col1 = (cols[1] || '').trim();
+                const col2 = (cols[2] || '').trim();
+                const col3 = (cols[3] || '').trim();
+                const col4 = (cols[4] || '').trim();
+
+                const isCol0Number = /^\d+$/.test(col0);
+                let id, department, status, note, updated;
+
+                if (isCol0Number) {
+                    id = parseInt(col0, 10);
+                    department = col1;
+                    status = col2;
+                    note = col3;
+                    updated = col4;
+                } else {
+                    id = parsedDepartments.length + 1;
+                    department = col0;
+                    status = col1;
+                    note = col2;
+                    updated = col3;
+                }
+
+                if (!department || department.includes('แผนกวิชา') || department.includes('ลำดับ') || department.includes('งานพัฒนาหลักสูตร')) {
+                    return;
+                }
+
+                parsedDepartments.push({
+                    id,
+                    department,
+                    status: status || 'ยังไม่มีสถานะ',
+                    note: note || '-',
+                    updated: updated || '-'
+                });
+            });
+            return parsedDepartments;
+        }
+
+        // Parse simple CSV text with quoted fields
+        function parseCsvRows(csvText) {
+            const lines = csvText.split(/\r?\n/);
+            return lines.map(line => {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        result.push(current);
+                        current = '';
+                    } else {
+                        current += ch;
+                    }
+                }
+                result.push(current);
+                return result;
+            });
+        }
+
+        // Fetch Live Data via Google Visualization JSON with CSV Export Fallback
         async function fetchSheetData(isManual = false) {
             const refreshIcon = document.getElementById('refresh-icon');
             const syncDot = document.getElementById('sync-dot');
@@ -516,101 +592,61 @@
             const fallbackBanner = document.getElementById('fallback-banner');
 
             if (refreshIcon) refreshIcon.classList.add('animate-spin-fast');
-            syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
-            syncStatusText.textContent = 'กำลังซิงค์ข้อมูลจาก Google Sheets...';
+            syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping';
+            syncStatusText.textContent = 'กำลังซิงค์ข้อมูลสดจาก Google Sheets...';
 
             try {
-                // Add cache-busting timestamp
-                const url = `${GVIZ_URL}&_t=${Date.now()}`;
-                const response = await fetch(url);
-                
-                if (!response.ok) {
-                    throw new Error(`HTTP Error: ${response.status}`);
-                }
+                let parsedDepartments = [];
 
-                const text = await response.text();
-                
-                // Google Visualization API wraps JSON inside: /*O_o*/\ngoogle.visualization.Query.setResponse({...});
-                const jsonStart = text.indexOf('{');
-                const jsonEnd = text.lastIndexOf('}');
-                if (jsonStart === -1 || jsonEnd === -1) {
-                    throw new Error('รูปแบบข้อมูลไม่ถูกต้อง (อาจติดสิทธิ์การเข้าถึง)');
-                }
+                // Attempt 1: Google Visualization JSON endpoint
+                try {
+                    const jsonUrl = `${GVIZ_JSON_URL}&_t=${Date.now()}`;
+                    const response = await fetch(jsonUrl);
+                    if (!response.ok) throw new Error('JSON fetch failed');
+                    const text = await response.text();
+                    const jsonStart = text.indexOf('{');
+                    const jsonEnd = text.lastIndexOf('}');
+                    if (jsonStart === -1 || jsonEnd === -1) throw new Error('Invalid JSON wrapper');
 
-                const jsonString = text.substring(jsonStart, jsonEnd + 1);
-                const parsed = JSON.parse(jsonString);
+                    const parsed = JSON.parse(text.substring(jsonStart, jsonEnd + 1));
+                    if (parsed.status === 'error') throw new Error('Sheet access restricted');
 
-                if (parsed.status === 'error') {
-                    throw new Error(parsed.errors?.[0]?.detailed_message || 'ไม่สามารถอ่านชีตได้');
-                }
-
-                const rows = parsed.table?.rows || [];
-                const parsedDepartments = [];
-
-                rows.forEach((row, index) => {
-                    const cells = row.c || [];
-                    // Extract cell values safely (handling formatted value 'f' or raw value 'v')
-                    const getVal = (idx) => {
-                        if (!cells[idx]) return '';
-                        const cell = cells[idx];
-                        return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : 
-                               (cell.v !== undefined && cell.v !== null) ? String(cell.v).trim() : '';
-                    };
-
-                    const col0 = getVal(0); // ลำดับ หรือ ชื่อแผนก
-                    const col1 = getVal(1); // แผนกวิชา หรือ สถานะ
-                    const col2 = getVal(2); // สถานะ หรือ หมายเหตุ
-                    const col3 = getVal(3); // หมายเหตุ หรือ อัปเดต
-                    const col4 = getVal(4); // อัปเดต
-
-                    // Detect if column 0 is row number (1-12) or department name directly
-                    const isCol0Number = /^\d+$/.test(col0);
-                    let id, department, status, note, updated;
-
-                    if (isCol0Number) {
-                        id = parseInt(col0, 10);
-                        department = col1;
-                        status = col2;
-                        note = col3;
-                        updated = col4;
-                    } else {
-                        id = parsedDepartments.length + 1;
-                        department = col0;
-                        status = col1;
-                        note = col2;
-                        updated = col3;
+                    const rawRows = (parsed.table?.rows || []).map(row =>
+                        (row.c || []).map(cell => {
+                            if (!cell) return '';
+                            return (cell.f !== undefined && cell.f !== null) ? String(cell.f) :
+                                   (cell.v !== undefined && cell.v !== null) ? String(cell.v) : '';
+                        })
+                    );
+                    parsedDepartments = normalizeRowsToDepartments(rawRows);
+                } catch (_) {
+                    // Attempt 2: CSV Export endpoint fallback
+                    const csvUrl = `${CSV_EXPORT_URL}&_t=${Date.now()}`;
+                    const csvRes = await fetch(csvUrl);
+                    if (!csvRes.ok) throw new Error('CSV fetch failed');
+                    const csvText = await csvRes.text();
+                    if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+                        throw new Error('CSV returned HTML login page');
                     }
-
-                    // Skip header rows or empty department names
-                    if (!department || department.includes('แผนกวิชา') || department.includes('ลำดับ') || department.includes('งานพัฒนาหลักสูตร')) {
-                        return;
-                    }
-
-                    parsedDepartments.push({
-                        id: id,
-                        department: department,
-                        status: status || 'ยังไม่มีสถานะ',
-                        note: note || '-',
-                        updated: updated || '-'
-                    });
-                });
+                    const csvRows = parseCsvRows(csvText);
+                    parsedDepartments = normalizeRowsToDepartments(csvRows);
+                }
 
                 if (parsedDepartments.length > 0) {
                     currentData = parsedDepartments;
-                    syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-                    syncStatusText.textContent = 'เชื่อมต่อ Google Sheets สำเร็จ (Live Data)';
+                    syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300';
+                    syncStatusText.textContent = 'เชื่อมต่อ Google Sheets สำเร็จ (ข้อมูลสด)';
                     fallbackBanner.classList.add('hidden');
                 } else {
-                    throw new Error('ไม่พบแถวข้อมูลแผนกวิชาในชีต');
+                    throw new Error('No department rows found');
                 }
 
             } catch (error) {
-                console.warn('Google Sheets Sync Warning:', error.message);
-                // Keep existing or fallback data
+                console.warn('Google Sheets Sync Fallback:', error.message);
                 if (currentData.length === 0) {
                     currentData = [...FALLBACK_DATA];
                 }
-                syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300';
                 syncStatusText.textContent = 'แสดงข้อมูลสำรอง (รอเปิดแชร์ชีตสาธารณะ)';
                 fallbackBanner.classList.remove('hidden');
             } finally {
@@ -626,13 +662,13 @@
             const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             const dateStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
             document.getElementById('last-updated-time').innerHTML = `
-                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-200"></i>
                 <span>ซิงค์ล่าสุด: ${dateStr} เวลา ${timeStr} น.</span>
             `;
             lucide.createIcons();
         }
 
-        // Render KPIs, Progress Bar, Filter Counts, and Data Views
+        // Render KPIs, Progress Bars, Filter Counts, and Data Views
         function renderDashboard() {
             const total = currentData.length;
             let completed = 0;
@@ -652,6 +688,8 @@
             document.getElementById('kpi-total').textContent = total;
             document.getElementById('kpi-completed').textContent = completed;
             document.getElementById('kpi-completed-pct').textContent = `${pct}%`;
+            document.getElementById('kpi-progress-label').textContent = `${completed}/${total} แผนก`;
+            document.getElementById('kpi-progress-bar').style.width = `${pct}%`;
             document.getElementById('kpi-inprogress').textContent = inprogress;
             document.getElementById('kpi-pending').textContent = pending;
 
@@ -661,7 +699,7 @@
             document.getElementById('count-inprogress').textContent = inprogress;
             document.getElementById('count-pending').textContent = pending;
 
-            // Update Progress Bar
+            // Update Main Progress Bar
             document.getElementById('progress-text-count').textContent = `${completed} จาก ${total} แผนก`;
             document.getElementById('progress-text-percent').textContent = `${pct}%`;
             document.getElementById('progress-bar-fill').style.width = `${pct}%`;
@@ -670,7 +708,6 @@
             const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
             const sortBy = document.getElementById('sort-select').value;
 
-            // Toggle clear search button
             const clearBtn = document.getElementById('clear-search');
             if (searchQuery.length > 0) clearBtn.classList.remove('hidden');
             else clearBtn.classList.add('hidden');
@@ -685,7 +722,6 @@
                 return matchesStatus && matchesSearch;
             });
 
-            // Apply Sorting
             filtered.sort((a, b) => {
                 if (sortBy === 'status-completed') {
                     const order = { completed: 1, inprogress: 2, pending: 3 };
@@ -702,7 +738,6 @@
             renderGridView(filtered);
             renderTableView(filtered);
 
-            // Handle Empty State
             const emptyState = document.getElementById('empty-state');
             const gridView = document.getElementById('grid-view');
             const tableView = document.getElementById('table-view');
@@ -725,7 +760,7 @@
             lucide.createIcons();
         }
 
-        // Render Grid Cards
+        // Render Vibrant Grid Cards
         function renderGridView(items) {
             const container = document.getElementById('grid-view');
             container.innerHTML = items.map(item => {
@@ -735,47 +770,50 @@
                 const hasUpdated = item.updated && item.updated !== '-' && item.updated.trim() !== '';
 
                 return `
-                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm card-hover flex flex-col justify-between overflow-hidden ${cfg.borderTopClass}">
+                    <div class="bg-white rounded-2xl border border-indigo-100/90 shadow-sm card-hover flex flex-col justify-between overflow-hidden">
+                        <!-- Top Accent Strip -->
+                        <div class="h-1.5 w-full ${cfg.accentBarClass}"></div>
+
                         <div class="p-5 space-y-4">
-                            <!-- Card Top: Number & Icon -->
+                            <!-- Card Top: Number, Department Name & Icon -->
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                    <span class="w-8 h-8 rounded-xl ${cfg.numBadgeClass} text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
                                         ${item.id}
                                     </span>
-                                    <h3 class="font-semibold text-base text-slate-900 leading-snug">
+                                    <h3 class="font-bold text-base sm:text-[17px] text-slate-900 leading-snug">
                                         ${escapeHtml(item.department)}
                                     </h3>
                                 </div>
-                                <div class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                                     <i data-lucide="${deptIcon}" class="w-4 h-4"></i>
                                 </div>
                             </div>
 
                             <!-- Status Badge -->
                             <div>
-                                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border ${cfg.badgeClass}">
+                                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border ${cfg.badgeClass}">
                                     <span class="w-2 h-2 rounded-full ${cfg.dotClass}"></span>
                                     <span>${escapeHtml(cfg.label)}</span>
                                 </span>
                             </div>
 
                             <!-- Note Section -->
-                            <div class="pt-1">
-                                <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1">หมายเหตุ</p>
-                                <p class="text-xs ${hasNote ? 'text-slate-700 bg-amber-50/70 border border-amber-100 px-2.5 py-1.5 rounded-lg' : 'text-slate-400'}">
-                                    ${hasNote ? escapeHtml(item.note) : 'ไม่มีหมายเหตุเพิ่มเติม'}
+                            <div class="pt-0.5">
+                                <p class="text-xs font-medium text-slate-400 mb-1">หมายเหตุ</p>
+                                <p class="text-xs sm:text-sm ${hasNote ? 'text-amber-900 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-xl font-medium' : 'text-slate-400'}">
+                                    ${hasNote ? escapeHtml(item.note) : '-'}
                                 </p>
                             </div>
                         </div>
 
                         <!-- Card Footer: Last Updated -->
-                        <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 flex items-center gap-1.5">
-                                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
-                                <span>อัปเดตล่าสุด</span>
+                        <div class="px-5 py-3 bg-gradient-to-r from-slate-50 to-indigo-50/40 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+                            <span class="text-slate-500 flex items-center gap-1.5 font-medium">
+                                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-indigo-500"></i>
+                                <span>อัปเดตข้อมูล</span>
                             </span>
-                            <span class="font-medium ${hasUpdated ? 'text-blue-900' : 'text-slate-400'}">
+                            <span class="font-semibold ${hasUpdated ? 'text-indigo-700 bg-indigo-100/80 px-2.5 py-0.5 rounded-full' : 'text-slate-400'}">
                                 ${escapeHtml(item.updated || '-')}
                             </span>
                         </div>
@@ -793,23 +831,25 @@
                 const hasUpdated = item.updated && item.updated !== '-' && item.updated.trim() !== '';
 
                 return `
-                    <tr class="hover:bg-blue-50/40 transition-colors">
-                        <td class="py-3.5 px-4 text-center font-semibold text-slate-500">
-                            ${item.id}
+                    <tr class="hover:bg-indigo-50/50 transition-colors">
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="inline-flex w-7 h-7 rounded-lg ${cfg.numBadgeClass} text-xs font-bold items-center justify-center">
+                                ${item.id}
+                            </span>
                         </td>
-                        <td class="py-3.5 px-4 font-semibold text-slate-900">
+                        <td class="py-3.5 px-4 font-bold text-slate-900">
                             ${escapeHtml(item.department)}
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${cfg.badgeClass}">
-                                <span class="w-1.5 h-1.5 rounded-full ${cfg.dotClass}"></span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${cfg.badgeClass}">
+                                <span class="w-2 h-2 rounded-full ${cfg.dotClass}"></span>
                                 <span>${escapeHtml(cfg.label)}</span>
                             </span>
                         </td>
-                        <td class="py-3.5 px-4 text-xs sm:text-sm ${hasNote ? 'text-slate-700 font-medium' : 'text-slate-400'}">
+                        <td class="py-3.5 px-4 text-xs sm:text-sm ${hasNote ? 'text-amber-900 font-medium' : 'text-slate-400'}">
                             ${escapeHtml(item.note || '-')}
                         </td>
-                        <td class="py-3.5 px-4 text-right text-xs sm:text-sm font-medium ${hasUpdated ? 'text-blue-900' : 'text-slate-400'}">
+                        <td class="py-3.5 px-4 text-right text-xs sm:text-sm font-semibold ${hasUpdated ? 'text-indigo-700' : 'text-slate-400'}">
                             ${escapeHtml(item.updated || '-')}
                         </td>
                     </tr>
@@ -821,13 +861,19 @@
         function setStatusFilter(filter) {
             activeStatusFilter = filter;
             
-            // Update Pill Active Styles
             document.querySelectorAll('.filter-pill').forEach(btn => {
-                const isTarget = btn.getAttribute('data-filter') === filter;
+                const f = btn.getAttribute('data-filter');
+                const isTarget = f === filter;
                 if (isTarget) {
-                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-900 text-white shadow-sm transition-all cursor-pointer';
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition-all cursor-pointer';
+                } else if (f === 'completed') {
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer';
+                } else if (f === 'inprogress') {
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-all cursor-pointer';
+                } else if (f === 'pending') {
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer';
                 } else {
-                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer';
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-all cursor-pointer';
                 }
             });
 
@@ -855,11 +901,11 @@
             const tableBtn = document.getElementById('view-table-btn');
 
             if (view === 'grid') {
-                gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer';
-                tableBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                gridBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition-all cursor-pointer';
+                tableBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-700 transition-all cursor-pointer';
             } else {
-                tableBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer';
-                gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                tableBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition-all cursor-pointer';
+                gridBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-indigo-700 transition-all cursor-pointer';
             }
 
             renderDashboard();
