@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบติดตามสถานะการส่งเอกสารเบิกค่าภาระงานสอน | วิทยาลัยการอาชีพโพนทอง</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a1929',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+        }
+        .glass-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-fast {
+            animation: spin-slow 0.8s linear infinite;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Hero Header -->
+    <header class="glass-header text-white shadow-lg relative overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="32" height="32" patternUnits="userSpaceOnUse">
+                        <path d="M0 32V0h32" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <!-- Title & Organization -->
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-blue-100 text-xs sm:text-sm font-medium">
+                        <i data-lucide="building-2" class="w-4 h-4 text-amber-300"></i>
+                        <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ วิทยาลัยการอาชีพโพนทอง</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
+                        ระบบติดตามสถานะการส่งเอกสาร<br class="sm:hidden">เบิกค่าภาระงานสอน <span class="text-amber-300">(สัปดาห์ที่ 1–4)</span>
+                    </h1>
+                    
+                    <!-- Sync Status Indicator -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm text-blue-100">
+                        <div id="sync-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900/40 border border-white/10">
+                            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="sync-status-text">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</span>
+                        </div>
+                        <span id="last-updated-time" class="text-blue-200/80 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                            <span>อัปเดตล่าสุด: -</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <button id="btn-refresh" onclick="fetchSheetData(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-semibold text-sm shadow-md shadow-amber-950/20 transition-all cursor-pointer">
+                        <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>รีเฟรชข้อมูลล่าสุด (Live Sync)</span>
+                    </button>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-medium text-sm backdrop-blur-sm transition-all">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i>
+                        <span>เปิด Google Sheets</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-75"></i>
+                    </a>
+
+                    <button onclick="toggleHelpModal(true)" title="วิธีตั้งค่าการแชร์ Google Sheets" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100 border border-white/15 transition-all cursor-pointer">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Offline / Fallback Alert Banner (Hidden by default) -->
+    <div id="fallback-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                <span>
+                    <strong>โหมดข้อมูลสำรอง (Offline/Fallback):</strong> ไม่สามารถดึงข้อมูลสดจาก Google Sheets ได้ในขณะนี้ (อาจเกิดจากยังไม่ได้เปิดแชร์สาธารณะ)
+                </span>
+            </div>
+            <button onclick="toggleHelpModal(true)" class="text-amber-800 underline font-semibold hover:text-amber-950 shrink-0 cursor-pointer">
+                ดูวิธีตั้งค่าสิทธิ์การเข้าถึง &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Total -->
+            <div onclick="setStatusFilter('all')" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">แผนกวิชาทั้งหมด</p>
+                        <p id="kpi-total" class="text-3xl font-bold text-slate-900 mt-1">12</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center text-xs text-slate-400">
+                    <span>คลิกเพื่อแสดงทุกแผนกวิชา</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Completed -->
+            <div onclick="setStatusFilter('completed')" class="bg-white rounded-2xl p-5 border border-emerald-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-emerald-700">ส่งเอกสารครบแล้ว</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <p id="kpi-completed" class="text-3xl font-bold text-emerald-600">1</p>
+                            <span id="kpi-completed-pct" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">8.3%</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center text-xs text-emerald-600/80">
+                    <span>ตรวจสอบเอกสารเรียบร้อย</span>
+                </div>
+            </div>
+
+            <!-- Card 3: In Progress / Other -->
+            <div onclick="setStatusFilter('inprogress')" class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-amber-700">อยู่ระหว่างดำเนินการ / แก้ไข</p>
+                        <p id="kpi-inprogress" class="text-3xl font-bold text-amber-600 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="clock-4" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center text-xs text-amber-600/80">
+                    <span>ส่งไม่ครบ / รอตรวจสอบ / แก้ไข</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Pending / No Status -->
+            <div onclick="setStatusFilter('pending')" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover cursor-pointer relative overflow-hidden group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">ยังไม่มีสถานะ / ยังไม่ส่ง</p>
+                        <p id="kpi-pending" class="text-3xl font-bold text-slate-700 mt-1">11</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-question" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center text-xs text-slate-400">
+                    <span>รอการส่งเอกสารจากแผนกวิชา</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Progress Bar Section -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-900 text-white flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-900">ความคืบหน้าการส่งเอกสารภาพรวมของวิทยาลัย</h2>
+                        <p class="text-xs text-slate-500">คำนวณจากสัดส่วนแผนกวิชาที่สถานะ "ส่งเอกสารครบ"</p>
+                    </div>
+                </div>
+                <div class="flex items-baseline gap-1.5 self-end sm:self-center">
+                    <span id="progress-text-count" class="text-sm font-medium text-slate-600">1 จาก 12 แผนก</span>
+                    <span id="progress-text-percent" class="text-2xl font-bold text-blue-900">8.3%</span>
+                </div>
+            </div>
+            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-700 ease-out" style="width: 8.33%;"></div>
+            </div>
+        </section>
+
+        <!-- Controls: Search, Filter Pills, Sort & View Toggle -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Search Input -->
+                <div class="relative flex-grow max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleFilterChange()"
+                        placeholder="ค้นหาชื่อแผนกวิชา หรือหมายเหตุ..." 
+                        class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                    >
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Sort & View Switcher -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Sort Select -->
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                        <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-500"></i>
+                        <select id="sort-select" onchange="handleFilterChange()" class="bg-transparent text-sm font-medium text-slate-700 focus:outline-none cursor-pointer pr-1">
+                            <option value="id-asc">เรียงตามรหัส (1 - 12)</option>
+                            <option value="status-completed">ส่งเอกสารครบขึ้นก่อน</option>
+                            <option value="status-pending">ยังไม่ส่งขึ้นก่อน</option>
+                        </select>
+                    </div>
+
+                    <!-- View Toggle -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
+                        <button id="view-grid-btn" onclick="switchView('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            <span>การ์ด</span>
+                        </button>
+                        <button id="view-table-btn" onclick="switchView('table')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                            <i data-lucide="table" class="w-4 h-4"></i>
+                            <span>ตาราง</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+                <span class="text-xs font-medium text-slate-400 mr-1">กรองสถานะ:</span>
+                <button data-filter="all" onclick="setStatusFilter('all')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-900 text-white shadow-sm transition-all cursor-pointer">
+                    ทั้งหมด (<span id="count-all">12</span>)
+                </button>
+                <button data-filter="completed" onclick="setStatusFilter('completed')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                    ส่งเอกสารครบ (<span id="count-completed">1</span>)
+                </button>
+                <button data-filter="inprogress" onclick="setStatusFilter('inprogress')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                    อยู่ระหว่างดำเนินการ (<span id="count-inprogress">0</span>)
+                </button>
+                <button data-filter="pending" onclick="setStatusFilter('pending')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">
+                    ยังไม่มีสถานะ (<span id="count-pending">11</span>)
+                </button>
+            </div>
+        </section>
+
+        <!-- Data Display Container -->
+        <section id="data-container">
+            <!-- Grid View -->
+            <div id="grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Table View (Hidden by default) -->
+            <div id="table-view" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-3.5 px-4 font-semibold w-16 text-center">ลำดับ</th>
+                                <th class="py-3.5 px-4 font-semibold">แผนกวิชา</th>
+                                <th class="py-3.5 px-4 font-semibold">สถานะการส่งเอกสาร</th>
+                                <th class="py-3.5 px-4 font-semibold">หมายเหตุ</th>
+                                <th class="py-3.5 px-4 font-semibold w-36 text-right">อัปเดตล่าสุด</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Empty Search Result State -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl p-12 border border-slate-200/80 text-center space-y-3">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800">ไม่พบข้อมูลแผนกวิชาที่ค้นหา</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto">ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองสถานะเพื่อแสดงข้อมูลแผนกวิชาทั้งหมด</p>
+                <button onclick="resetAllFilters()" class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-900 text-white text-sm font-medium hover:bg-blue-800 transition-all cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>แสดงข้อมูลทั้งหมด</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-blue-800"></span>
+                <span>งานพัฒนาหลักสูตรและการจัดการเรียนรู้ วิทยาลัยการอาชีพโพนทอง</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>ซิงค์ข้อมูลอัตโนมัติจาก Google Sheets</span>
+                <button onclick="toggleHelpModal(true)" class="text-blue-700 hover:underline font-medium cursor-pointer">คู่มือการเชื่อมต่อชีต</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help / Google Sheets Sharing Instructions Modal -->
+    <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="share-2" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-semibold text-base sm:text-lg">วิธีตั้งค่า Google Sheets ให้ซิงค์ข้อมูลสด</h3>
+                </div>
+                <button onclick="toggleHelpModal(false)" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p>เพื่อให้หน้าเว็บ Dashboard สามารถดึงข้อมูลล่าสุดจากไฟล์ Google Sheets ได้โดยอัตโนมัติ ผู้ดูแลไฟล์ต้องเปิดสิทธิ์การเข้าถึงแบบอ่านอย่างเดียวตามขั้นตอนดังนี้:</p>
+                
+                <ol class="space-y-3 list-decimal list-inside bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-slate-700">
+                    <li>เปิดไฟล์ <a href="https://docs.google.com/spreadsheets/d/1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY/edit?gid=0#gid=0" target="_blank" class="text-blue-700 font-semibold underline">Google Sheets ต้นฉบับ</a></li>
+                    <li>คลิกปุ่ม <strong class="text-slate-900">"แชร์" (Share)</strong> สีเขียวบริเวณมุมขวาบน</li>
+                    <li>ในหัวข้อ <strong>"การเข้าถึงทั่วไป" (General access)</strong> ให้เปลี่ยนจาก <em>"จำกัด" (Restricted)</em> เป็น <strong class="text-emerald-700">"ทุกคนที่มีลิงก์" (Anyone with the link)</strong></li>
+                    <li>ตรวจสอบสิทธิ์ด้านขวาให้เป็น <strong class="text-slate-900">"ผู้มีสิทธิ์อ่าน" (Viewer)</strong> เพื่อความปลอดภัยของข้อมูล</li>
+                    <li>กด <strong>"เสร็จสิ้น" (Done)</strong> แล้วกลับมาที่หน้าเว็บนี้ จากนั้นกดปุ่ม <strong>"รีเฟรชข้อมูลล่าสุด (Live Sync)"</strong></li>
+                </ol>
+
+                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50 text-blue-900 text-xs">
+                    <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                    <span>เมื่อตั้งค่าเรียบร้อยแล้ว ทุกครั้งที่มีการแก้ไขสถานะ หมายเหตุ หรือวันที่ในชีต หน้าเว็บนี้จะอัปเดตข้อมูลตามทันทีที่กดรีเฟรชหรือเปิดหน้าเว็บใหม่</span>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="toggleHelpModal(false)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors cursor-pointer">
+                    เข้าใจแล้ว
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Google Sheets Configuration
+        const SHEET_ID = '1nv2n-E8oLIPzqa1w7pcGfbuOUrPASxDq83VnTERsYzY';
+        const SHEET_GID = '0';
+        const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
+
+        // Fallback Initial Data (ครบทั้ง 12 แผนกวิชา)
+        const FALLBACK_DATA = [
+            { id: 1, department: 'การตลาด', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 2, department: 'การบัญชี', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 3, department: 'การโรงแรม', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 4, department: 'ช่างกลโรงงาน', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 5, department: 'ช่างก่อสร้าง-โยธา', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 6, department: 'ช่างเชื่อมโลหะ', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 7, department: 'ช่างไฟฟ้ากำลัง', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 8, department: 'ช่างยนต์', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 9, department: 'ช่างอิเล็กทรอนิกส์', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 10, department: 'เทคโนโลยีธุรกิจดิจิทัล', status: 'ส่งเอกสารครบ', note: '-', updated: '8 ธ.ค.69' },
+            { id: 11, department: 'เทคพื้นฐาน', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' },
+            { id: 12, department: 'สามัญสัมพันธ์', status: 'ยังไม่มีสถานะ', note: '-', updated: '-' }
+        ];
+
+        // Department Icons Mapping
+        const DEPT_ICONS = {
+            'การตลาด': 'megaphone',
+            'การบัญชี': 'calculator',
+            'การโรงแรม': 'concierge-bell',
+            'ช่างกลโรงงาน': 'settings',
+            'ช่างก่อสร้าง-โยธา': 'hard-hat',
+            'ช่างเชื่อมโลหะ': 'flame',
+            'ช่างไฟฟ้ากำลัง': 'zap',
+            'ช่างยนต์': 'car',
+            'ช่างอิเล็กทรอนิกส์': 'cpu',
+            'เทคโนโลยีธุรกิจดิจิทัล': 'monitor-smartphone',
+            'เทคพื้นฐาน': 'wrench',
+            'สามัญสัมพันธ์': 'book-open'
+        };
+
+        // Global State
+        let currentData = [...FALLBACK_DATA];
+        let activeStatusFilter = 'all';
+        let activeView = 'grid';
+
+        // Initialize Icons & Fetch Data on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderDashboard();
+            fetchSheetData(false);
+        });
+
+        // Categorize Status into 'completed', 'inprogress', or 'pending'
+        function categorizeStatus(statusStr) {
+            const s = (statusStr || '').trim();
+            if (!s || s === '-' || s.includes('ยังไม่มีสถานะ') || s.includes('ยังไม่ส่ง') || s.includes('รอดำเนินการส่ง')) {
+                return 'pending';
+            }
+            if (s.includes('ครบ') || s.includes('เรียบร้อย') || s.includes('ผ่าน') || s.includes('สำเร็จ')) {
+                return 'completed';
+            }
+            // Any other status (e.g. ส่งไม่ครบ, รอตรวจสอบ, แก้ไข, อยู่ระหว่างดำเนินการ)
+            return 'inprogress';
+        }
+
+        // Get Visual Badge Config for Status
+        function getStatusConfig(statusStr) {
+            const category = categorizeStatus(statusStr);
+            const displayLabel = (statusStr && statusStr.trim() !== '') ? statusStr.trim() : 'ยังไม่มีสถานะ';
+
+            if (category === 'completed') {
+                return {
+                    category,
+                    label: displayLabel,
+                    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 ring-1 ring-emerald-500/20',
+                    dotClass: 'bg-emerald-500',
+                    borderTopClass: 'border-t-4 border-t-emerald-500',
+                    icon: 'check-circle-2',
+                    iconColor: 'text-emerald-600'
+                };
+            } else if (category === 'inprogress') {
+                return {
+                    category,
+                    label: displayLabel,
+                    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200 ring-1 ring-amber-500/20',
+                    dotClass: 'bg-amber-500 animate-pulse',
+                    borderTopClass: 'border-t-4 border-t-amber-500',
+                    icon: 'clock',
+                    iconColor: 'text-amber-600'
+                };
+            } else {
+                return {
+                    category,
+                    label: displayLabel,
+                    badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
+                    dotClass: 'bg-slate-400',
+                    borderTopClass: 'border-t-4 border-t-slate-300',
+                    icon: 'minus-circle',
+                    iconColor: 'text-slate-400'
+                };
+            }
+        }
+
+        // Fetch Live Data from Google Sheets Visualization API
+        async function fetchSheetData(isManual = false) {
+            const refreshIcon = document.getElementById('refresh-icon');
+            const syncDot = document.getElementById('sync-dot');
+            const syncStatusText = document.getElementById('sync-status-text');
+            const fallbackBanner = document.getElementById('fallback-banner');
+
+            if (refreshIcon) refreshIcon.classList.add('animate-spin-fast');
+            syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
+            syncStatusText.textContent = 'กำลังซิงค์ข้อมูลจาก Google Sheets...';
+
+            try {
+                // Add cache-busting timestamp
+                const url = `${GVIZ_URL}&_t=${Date.now()}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const text = await response.text();
+                
+                // Google Visualization API wraps JSON inside: /*O_o*/\ngoogle.visualization.Query.setResponse({...});
+                const jsonStart = text.indexOf('{');
+                const jsonEnd = text.lastIndexOf('}');
+                if (jsonStart === -1 || jsonEnd === -1) {
+                    throw new Error('รูปแบบข้อมูลไม่ถูกต้อง (อาจติดสิทธิ์การเข้าถึง)');
+                }
+
+                const jsonString = text.substring(jsonStart, jsonEnd + 1);
+                const parsed = JSON.parse(jsonString);
+
+                if (parsed.status === 'error') {
+                    throw new Error(parsed.errors?.[0]?.detailed_message || 'ไม่สามารถอ่านชีตได้');
+                }
+
+                const rows = parsed.table?.rows || [];
+                const parsedDepartments = [];
+
+                rows.forEach((row, index) => {
+                    const cells = row.c || [];
+                    // Extract cell values safely (handling formatted value 'f' or raw value 'v')
+                    const getVal = (idx) => {
+                        if (!cells[idx]) return '';
+                        const cell = cells[idx];
+                        return (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : 
+                               (cell.v !== undefined && cell.v !== null) ? String(cell.v).trim() : '';
+                    };
+
+                    const col0 = getVal(0); // ลำดับ หรือ ชื่อแผนก
+                    const col1 = getVal(1); // แผนกวิชา หรือ สถานะ
+                    const col2 = getVal(2); // สถานะ หรือ หมายเหตุ
+                    const col3 = getVal(3); // หมายเหตุ หรือ อัปเดต
+                    const col4 = getVal(4); // อัปเดต
+
+                    // Detect if column 0 is row number (1-12) or department name directly
+                    const isCol0Number = /^\d+$/.test(col0);
+                    let id, department, status, note, updated;
+
+                    if (isCol0Number) {
+                        id = parseInt(col0, 10);
+                        department = col1;
+                        status = col2;
+                        note = col3;
+                        updated = col4;
+                    } else {
+                        id = parsedDepartments.length + 1;
+                        department = col0;
+                        status = col1;
+                        note = col2;
+                        updated = col3;
+                    }
+
+                    // Skip header rows or empty department names
+                    if (!department || department.includes('แผนกวิชา') || department.includes('ลำดับ') || department.includes('งานพัฒนาหลักสูตร')) {
+                        return;
+                    }
+
+                    parsedDepartments.push({
+                        id: id,
+                        department: department,
+                        status: status || 'ยังไม่มีสถานะ',
+                        note: note || '-',
+                        updated: updated || '-'
+                    });
+                });
+
+                if (parsedDepartments.length > 0) {
+                    currentData = parsedDepartments;
+                    syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                    syncStatusText.textContent = 'เชื่อมต่อ Google Sheets สำเร็จ (Live Data)';
+                    fallbackBanner.classList.add('hidden');
+                } else {
+                    throw new Error('ไม่พบแถวข้อมูลแผนกวิชาในชีต');
+                }
+
+            } catch (error) {
+                console.warn('Google Sheets Sync Warning:', error.message);
+                // Keep existing or fallback data
+                if (currentData.length === 0) {
+                    currentData = [...FALLBACK_DATA];
+                }
+                syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                syncStatusText.textContent = 'แสดงข้อมูลสำรอง (รอเปิดแชร์ชีตสาธารณะ)';
+                fallbackBanner.classList.remove('hidden');
+            } finally {
+                if (refreshIcon) refreshIcon.classList.remove('animate-spin-fast');
+                updateTimestamp();
+                renderDashboard();
+            }
+        }
+
+        // Update Last Synced Timestamp in Thai Format
+        function updateTimestamp() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+            document.getElementById('last-updated-time').innerHTML = `
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span>ซิงค์ล่าสุด: ${dateStr} เวลา ${timeStr} น.</span>
+            `;
+            lucide.createIcons();
+        }
+
+        // Render KPIs, Progress Bar, Filter Counts, and Data Views
+        function renderDashboard() {
+            const total = currentData.length;
+            let completed = 0;
+            let inprogress = 0;
+            let pending = 0;
+
+            currentData.forEach(item => {
+                const cat = categorizeStatus(item.status);
+                if (cat === 'completed') completed++;
+                else if (cat === 'inprogress') inprogress++;
+                else pending++;
+            });
+
+            const pct = total > 0 ? ((completed / total) * 100).toFixed(1) : '0.0';
+
+            // Update KPI Cards
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-completed').textContent = completed;
+            document.getElementById('kpi-completed-pct').textContent = `${pct}%`;
+            document.getElementById('kpi-inprogress').textContent = inprogress;
+            document.getElementById('kpi-pending').textContent = pending;
+
+            // Update Filter Pill Counts
+            document.getElementById('count-all').textContent = total;
+            document.getElementById('count-completed').textContent = completed;
+            document.getElementById('count-inprogress').textContent = inprogress;
+            document.getElementById('count-pending').textContent = pending;
+
+            // Update Progress Bar
+            document.getElementById('progress-text-count').textContent = `${completed} จาก ${total} แผนก`;
+            document.getElementById('progress-text-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+            // Filter & Sort Data for Display
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const sortBy = document.getElementById('sort-select').value;
+
+            // Toggle clear search button
+            const clearBtn = document.getElementById('clear-search');
+            if (searchQuery.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            let filtered = currentData.filter(item => {
+                const cat = categorizeStatus(item.status);
+                const matchesStatus = (activeStatusFilter === 'all') || (cat === activeStatusFilter);
+                const matchesSearch = !searchQuery || 
+                    item.department.toLowerCase().includes(searchQuery) || 
+                    (item.note && item.note.toLowerCase().includes(searchQuery)) ||
+                    (item.status && item.status.toLowerCase().includes(searchQuery));
+                return matchesStatus && matchesSearch;
+            });
+
+            // Apply Sorting
+            filtered.sort((a, b) => {
+                if (sortBy === 'status-completed') {
+                    const order = { completed: 1, inprogress: 2, pending: 3 };
+                    const diff = order[categorizeStatus(a.status)] - order[categorizeStatus(b.status)];
+                    return diff !== 0 ? diff : a.id - b.id;
+                } else if (sortBy === 'status-pending') {
+                    const order = { pending: 1, inprogress: 2, completed: 3 };
+                    const diff = order[categorizeStatus(a.status)] - order[categorizeStatus(b.status)];
+                    return diff !== 0 ? diff : a.id - b.id;
+                }
+                return a.id - b.id;
+            });
+
+            renderGridView(filtered);
+            renderTableView(filtered);
+
+            // Handle Empty State
+            const emptyState = document.getElementById('empty-state');
+            const gridView = document.getElementById('grid-view');
+            const tableView = document.getElementById('table-view');
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                tableView.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                if (activeView === 'grid') {
+                    gridView.classList.remove('hidden');
+                    tableView.classList.add('hidden');
+                } else {
+                    gridView.classList.add('hidden');
+                    tableView.classList.remove('hidden');
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        // Render Grid Cards
+        function renderGridView(items) {
+            const container = document.getElementById('grid-view');
+            container.innerHTML = items.map(item => {
+                const cfg = getStatusConfig(item.status);
+                const deptIcon = DEPT_ICONS[item.department] || 'folder-kanban';
+                const hasNote = item.note && item.note !== '-' && item.note.trim() !== '';
+                const hasUpdated = item.updated && item.updated !== '-' && item.updated.trim() !== '';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm card-hover flex flex-col justify-between overflow-hidden ${cfg.borderTopClass}">
+                        <div class="p-5 space-y-4">
+                            <!-- Card Top: Number & Icon -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                        ${item.id}
+                                    </span>
+                                    <h3 class="font-semibold text-base text-slate-900 leading-snug">
+                                        ${escapeHtml(item.department)}
+                                    </h3>
+                                </div>
+                                <div class="w-9 h-9 rounded-xl bg-slate-50 border border-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="${deptIcon}" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+
+                            <!-- Status Badge -->
+                            <div>
+                                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border ${cfg.badgeClass}">
+                                    <span class="w-2 h-2 rounded-full ${cfg.dotClass}"></span>
+                                    <span>${escapeHtml(cfg.label)}</span>
+                                </span>
+                            </div>
+
+                            <!-- Note Section -->
+                            <div class="pt-1">
+                                <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1">หมายเหตุ</p>
+                                <p class="text-xs ${hasNote ? 'text-slate-700 bg-amber-50/70 border border-amber-100 px-2.5 py-1.5 rounded-lg' : 'text-slate-400'}">
+                                    ${hasNote ? escapeHtml(item.note) : 'ไม่มีหมายเหตุเพิ่มเติม'}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Last Updated -->
+                        <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                                <span>อัปเดตล่าสุด</span>
+                            </span>
+                            <span class="font-medium ${hasUpdated ? 'text-blue-900' : 'text-slate-400'}">
+                                ${escapeHtml(item.updated || '-')}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Compact Table View
+        function renderTableView(items) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = items.map(item => {
+                const cfg = getStatusConfig(item.status);
+                const hasNote = item.note && item.note !== '-' && item.note.trim() !== '';
+                const hasUpdated = item.updated && item.updated !== '-' && item.updated.trim() !== '';
+
+                return `
+                    <tr class="hover:bg-blue-50/40 transition-colors">
+                        <td class="py-3.5 px-4 text-center font-semibold text-slate-500">
+                            ${item.id}
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-slate-900">
+                            ${escapeHtml(item.department)}
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${cfg.badgeClass}">
+                                <span class="w-1.5 h-1.5 rounded-full ${cfg.dotClass}"></span>
+                                <span>${escapeHtml(cfg.label)}</span>
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs sm:text-sm ${hasNote ? 'text-slate-700 font-medium' : 'text-slate-400'}">
+                            ${escapeHtml(item.note || '-')}
+                        </td>
+                        <td class="py-3.5 px-4 text-right text-xs sm:text-sm font-medium ${hasUpdated ? 'text-blue-900' : 'text-slate-400'}">
+                            ${escapeHtml(item.updated || '-')}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter & UI Controls Handlers
+        function setStatusFilter(filter) {
+            activeStatusFilter = filter;
+            
+            // Update Pill Active Styles
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isTarget = btn.getAttribute('data-filter') === filter;
+                if (isTarget) {
+                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-900 text-white shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer';
+                }
+            });
+
+            renderDashboard();
+        }
+
+        function handleFilterChange() {
+            renderDashboard();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderDashboard();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'id-asc';
+            setStatusFilter('all');
+        }
+
+        function switchView(view) {
+            activeView = view;
+            const gridBtn = document.getElementById('view-grid-btn');
+            const tableBtn = document.getElementById('view-table-btn');
+
+            if (view === 'grid') {
+                gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer';
+                tableBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+            } else {
+                tableBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-blue-900 shadow-sm transition-all cursor-pointer';
+                gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+            }
+
+            renderDashboard();
+        }
+
+        function toggleHelpModal(show) {
+            const modal = document.getElementById('help-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Prevent XSS when rendering dynamic sheet strings
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
