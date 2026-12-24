@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบเช็คลิสต์ภาระงาน — งานพัฒนาหลักสูตรและการจัดการเรียนรู้ วิทยาลัยการอาชีพโพนทอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dfe6ef;
+      --ink: #17202e;
+      --muted: #5e6d82;
+      --brand: #0f4c81;
+      --brand-hover: #0c3d68;
+      --brand-ink: #ffffff;
+      --accent: #0284c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .app-header {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-bottom: 3px solid #09355c;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-card {
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .toolbar-card {
+        grid-template-columns: 1.4fr 1fr 0.8fr auto;
+        align-items: end;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-header {
+      background: #ffffff;
+      color: var(--brand);
+    }
+    .btn-header:hover { background: #eef4fa; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover { background: #991b1b; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 240px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .summary-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sample-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .task-card:hover {
+      border-color: #c7d4e4;
+    }
+
+    .task-card.is-done {
+      background: var(--surface-subtle);
+    }
+
+    .task-check {
+      margin-top: 3px;
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .task-card.is-done .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tag-custom {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pending {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .task-note {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 639px) {
+      .task-card {
+        flex-wrap: wrap;
+      }
+      .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .empty-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 500;
+      margin: 2px 0 0;
+      display: none;
+    }
+
+    .error-text.is-visible {
+      display: block;
+    }
+
+    .custom-cat-box {
+      display: none;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .custom-cat-box.is-visible {
+      display: block;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">ระบบเช็คลิสต์ภาระงาน (CRUD)</h1>
+        <p class="brand-subtitle">งานพัฒนาหลักสูตรและการจัดการเรียนรู้ • วิทยาลัยการอาชีพโพนทอง</p>
+      </div>
+      <button type="button" class="btn btn-header" id="openAddBtn">+ เพิ่มภาระงาน</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card toolbar-card" aria-label="ตัวกรองและค้นหา">
+      <div class="field">
+        <label for="searchInput">ค้นหาภาระงาน</label>
+        <input type="search" id="searchInput" class="input" placeholder="ค้นหาชื่องาน ผู้รับผิดชอบ หรือหมายเหตุ...">
+      </div>
+      <div class="field">
+        <label for="categoryFilter">ประเภทภาระงาน</label>
+        <select id="categoryFilter" class="select">
+          <option value="all">ทุกประเภทภาระงาน</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="statusFilter">สถานะ</label>
+        <select id="statusFilter" class="select">
+          <option value="all">ทั้งหมด</option>
+          <option value="pending">รอดำเนินการ</option>
+          <option value="done">เสร็จสิ้น</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="resetFilterBtn">ล้างตัวกรอง</button>
+      </div>
+    </section>
+
+    <section class="summary-bar" aria-label="สรุปความคืบหน้า">
+      <div class="progress-wrap">
+        <span class="summary-text" id="summaryText">0 / 0 รายการเสร็จสิ้น</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div id="sampleIndicator" style="display: none;">
+        <span class="sample-badge">ข้อมูลตัวอย่าง (Sample Data) — ไม่ใช่ข้อมูลจาก Google Sheets</span>
+      </div>
+    </section>
+
+    <section id="checklistContainer" class="checklist" aria-live="polite"></section>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">เพิ่มภาระงาน</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn" aria-label="ปิดหน้าต่าง">ปิด</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="taskId">
+          <div class="field">
+            <label for="taskTitle">ชื่อภาระงาน / รายการเช็คลิสต์ *</label>
+            <input type="text" id="taskTitle" class="input" placeholder="เช่น จัดทำโครงการสอนรายวิชา ภาคเรียนที่ 1" required>
+            <p class="error-text" id="titleError">กรุณาระบุชื่อภาระงาน</p>
+          </div>
+
+          <div class="field">
+            <label for="taskCategory">ประเภทภาระงาน</label>
+            <select id="taskCategory" class="select"></select>
+          </div>
+
+          <div class="custom-cat-box" id="customCategoryBox">
+            <div class="field">
+              <label for="customCategoryInput">ระบุชื่อภาระงานอื่นๆ (นอกเหนือจากตัวอย่าง) *</label>
+              <input type="text" id="customCategoryInput" class="input" placeholder="เช่น งานธนาคารหน่วยกิต, งานประกันคุณภาพ, งานพิเศษตามคำสั่ง">
+              <p class="error-text" id="customCatError">กรุณาระบุชื่อประเภทภาระงานอื่นๆ</p>
+              <span class="hint-text">ประเภทที่ระบุใหม่จะถูกเพิ่มในตัวกรองและรายการเลือกอัตโนมัติ</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="taskAssignee">ผู้รับผิดชอบ / แผนกวิชา</label>
+            <input type="text" id="taskAssignee" class="input" placeholder="เช่น ครูผู้สอนทุกแผนกวิชา">
+          </div>
+
+          <div class="field">
+            <label for="taskDue">กำหนดส่ง</label>
+            <input type="date" id="taskDue" class="input">
+          </div>
+
+          <div class="field">
+            <label for="taskNote">รายละเอียด / หมายเหตุ</label>
+            <textarea id="taskNote" class="textarea" placeholder="รายละเอียดเพิ่มเติม เอกสารอ้างอิง หรือลิงก์"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">บันทึกภาระงาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="deleteModalTitle">ยืนยันการลบภาระงาน</h2>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0;">คุณต้องการลบรายการ <strong id="deleteTargetName"></strong> ใช่หรือไม่?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">ลบรายการ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'pticec_curriculum_checklist_v1';
+      const DEFAULT_CATEGORIES = [
+        'พัฒนาหลักสูตร',
+        'แผนการจัดการเรียนรู้ / โครงการสอน',
+        'วิจัยในชั้นเรียน',
+        'นิเทศการสอนและติดตามผล'
+      ];
+      const OTHER_VALUE = '__OTHER__';
+
+      const SAMPLE_TASKS = [
+        {
+          id: 'sample-1',
+          title: 'ตรวจสอบและปรับปรุงรายวิชาตามหลักสูตรใหม่',
+          category: 'พัฒนาหลักสูตร',
+          isCustomCategory: false,
+          assignee: 'หัวหน้าแผนกวิชา',
+          due: '',
+          note: 'ตัวอย่างรายการ — สามารถแก้ไขหรือลบได้',
+          done: false,
+          isSample: true
+        },
+        {
+          id: 'sample-2',
+          title: 'ส่งโครงการสอนและแผนการจัดการเรียนรู้ประจำภาคเรียน',
+          category: 'แผนการจัดการเรียนรู้ / โครงการสอน',
+          isCustomCategory: false,
+          assignee: 'ครูผู้สอนทุกรายวิชา',
+          due: '',
+          note: 'ตัวอย่างรายการ — สามารถแก้ไขหรือลบได้',
+          done: true,
+          isSample: true
+        },
+        {
+          id: 'sample-3',
+          title: 'จัดทำรายงานผลโครงการพัฒนาผู้เรียน (ภาระงานพิเศษ)',
+          category: 'ภาระงานอื่นๆ: โครงการพิเศษ',
+          isCustomCategory: true,
+          assignee: 'คณะทำงานฝ่ายวิชาการ',
+          due: '',
+          note: 'ตัวอย่างภาระงานอื่นๆ นอกเหนือจากหัวข้อหลัก',
+          done: false,
+          isSample: true
+        }
+      ];
+
+      let state = {
+        tasks: [],
+        customCategories: []
+      };
+      let pendingDeleteId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+            if (Array.isArray(parsed.customCategories)) state.customCategories = parsed.customCategories;
+          }
+        } catch (e) {
+          // Fallback to in-memory state if storage is blocked
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / sandbox errors
+        }
+      }
+
+      function getAllCategories() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        state.customCategories.forEach(c => { if (c) set.add(c); });
+        state.tasks.forEach(t => { if (t.category) set.add(t.category); });
+        return Array.from(set);
+      }
+
+      // DOM elements
+      const searchInput = document.getElementById('searchInput');
+      const categoryFilter = document.getElementById('categoryFilter');
+      const statusFilter = document.getElementById('statusFilter');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+      const summaryText = document.getElementById('summaryText');
+      const progressFill = document.getElementById('progressFill');
+      const sampleIndicator = document.getElementById('sampleIndicator');
+      const checklistContainer = document.getElementById('checklistContainer');
+
+      const taskModal = document.getElementById('taskModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const taskForm = document.getElementById('taskForm');
+      const taskIdInput = document.getElementById('taskId');
+      const taskTitleInput = document.getElementById('taskTitle');
+      const taskCategorySelect = document.getElementById('taskCategory');
+      const customCategoryBox = document.getElementById('customCategoryBox');
+      const customCategoryInput = document.getElementById('customCategoryInput');
+      const taskAssigneeInput = document.getElementById('taskAssignee');
+      const taskDueInput = document.getElementById('taskDue');
+      const taskNoteInput = document.getElementById('taskNote');
+      const titleError = document.getElementById('titleError');
+      const customCatError = document.getElementById('customCatError');
+
+      const deleteModal = document.getElementById('deleteModal');
+      const deleteTargetName = document.getElementById('deleteTargetName');
+
+      function populateCategoryControls() {
+        const categories = getAllCategories();
+        const prevFilter = categoryFilter.value;
+
+        categoryFilter.innerHTML = '<option value="all">ทุกประเภทภาระงาน</option>';
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          categoryFilter.appendChild(opt);
+        });
+        if (Array.from(categoryFilter.options).some(o => o.value === prevFilter)) {
+          categoryFilter.value = prevFilter;
+        }
+
+        taskCategorySelect.innerHTML = '';
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          taskCategorySelect.appendChild(opt);
+        });
+        const otherOpt = document.createElement('option');
+        otherOpt.value = OTHER_VALUE;
+        otherOpt.textContent = '+ ภาระงานอื่นๆ (ระบุเอง)...';
+        taskCategorySelect.appendChild(otherOpt);
+      }
+
+      function formatThaiDate(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const yearBE = Number(parts[0]) + 543;
+        return `${parts[2]}/${parts[1]}/${yearBE}`;
+      }
+
+      function render() {
+        populateCategoryControls();
+
+        const query = searchInput.value.trim().toLowerCase();
+        const catVal = categoryFilter.value;
+        const statusVal = statusFilter.value;
+
+        const filtered = state.tasks.filter(t => {
+          const matchesQuery = !query ||
+            t.title.toLowerCase().includes(query) ||
+            (t.assignee && t.assignee.toLowerCase().includes(query)) ||
+            (t.note && t.note.toLowerCase().includes(query)) ||
+            (t.category && t.category.toLowerCase().includes(query));
+          const matchesCat = catVal === 'all' || t.category === catVal;
+          const matchesStatus = statusVal === 'all' ||
+            (statusVal === 'done' && t.done) ||
+            (statusVal === 'pending' && !t.done);
+          return matchesQuery && matchesCat && matchesStatus;
+        });
+
+        const total = state.tasks.length;
+        const completed = state.tasks.filter(t => t.done).length;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        summaryText.textContent = `${completed} / ${total} รายการเสร็จสิ้น (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+
+        const hasSample = state.tasks.some(t => t.isSample);
+        sampleIndicator.style.display = hasSample ? 'block' : 'none';
+
+        checklistContainer.innerHTML = '';
+
+        if (state.tasks.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'card empty-state';
+          empty.innerHTML = `
+            <h2 class="empty-title">ยังไม่มีรายการภาระงานในเช็คลิสต์</h2>
+            <p class="empty-desc">
+              ไม่สามารถอ่านข้อมูลจากลิงก์ Google Sheets โดยตรงได้ คุณสามารถเริ่มต้นเพิ่มภาระงานของงานพัฒนาหลักสูตรและการจัดการเรียนรู้ หรือเพิ่ม "ภาระงานอื่นๆ" ได้ทันที
+            </p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="emptyAddBtn">+ เพิ่มภาระงานแรก</button>
+              <button type="button" class="btn btn-secondary" id="loadSampleBtn">โหลดรายการตัวอย่าง (Sample Data)</button>
+            </div>
+          `;
+          checklistContainer.appendChild(empty);
+          document.getElementById('emptyAddBtn').addEventListener('click', () => openModal());
+          document.getElementById('loadSampleBtn').addEventListener('click', () => {
+            state.tasks = SAMPLE_TASKS.map(item => ({ ...item }));
+            state.customCategories = ['ภาระงานอื่นๆ: โครงการพิเศษ'];
+            saveState();
+            render();
+          });
+          return;
+        }
+
+        if (filtered.length === 0) {
+          const noMatch = document.createElement('div');
+          noMatch.className = 'card empty-state';
+          noMatch.innerHTML = `
+            <h2 class="empty-title">ไม่พบรายการที่ตรงกับเงื่อนไข</h2>
+            <p class="empty-desc">ลองเปลี่ยนคำค้นหาหรือล้างตัวกรองเพื่อดูภาระงานทั้งหมด</p>
+          `;
+          checklistContainer.appendChild(noMatch);
+          return;
+        }
+
+        filtered.forEach(task => {
+          const card = document.createElement('article');
+          card.className = `card task-card${task.done ? ' is-done' : ''}`;
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'task-check';
+          checkbox.checked = !!task.done;
+          checkbox.setAttribute('aria-label', `ทำเครื่องหมายว่า ${task.title} เสร็จสิ้น`);
+          checkbox.addEventListener('change', () => {
+            task.done = checkbox.checked;
+            saveState();
+            render();
+          });
+
+          const body = document.createElement('div');
+          body.className = 'task-body';
+
+          const top = document.createElement('div');
+          top.className = 'task-top';
+
+          const title = document.createElement('h3');
+          title.className = 'task-title';
+          title.textContent = task.title;
+          top.appendChild(title);
+
+          const catTag = document.createElement('span');
+          const isCustom = !DEFAULT_CATEGORIES.includes(task.category);
+          catTag.className = `tag${isCustom ? ' tag-custom' : ''}`;
+          catTag.textContent = task.category;
+          top.appendChild(catTag);
+
+          const statusPill = document.createElement('span');
+          statusPill.className = `status-pill ${task.done ? 'status-done' : 'status-pending'}`;
+          statusPill.textContent = task.done ? 'เสร็จสิ้น' : 'รอดำเนินการ';
+          top.appendChild(statusPill);
+
+          body.appendChild(top);
+
+          if (task.assignee || task.due) {
+            const meta = document.createElement('div');
+            meta.className = 'task-meta';
+            if (task.assignee) {
+              const sp = document.createElement('span');
+              sp.textContent = `ผู้รับผิดชอบ: ${task.assignee}`;
+              meta.appendChild(sp);
+            }
+            if (task.due) {
+              const sp = document.createElement('span');
+              sp.textContent = `กำหนดส่ง: ${formatThaiDate(task.due)}`;
+              meta.appendChild(sp);
+            }
+            body.appendChild(meta);
+          }
+
+          if (task.note) {
+            const note = document.createElement('p');
+            note.className = 'task-note';
+            note.textContent = task.note;
+            body.appendChild(note);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'task-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-secondary btn-sm';
+          editBtn.textContent = 'แก้ไข';
+          editBtn.addEventListener('click', () => openModal(task));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-secondary btn-sm';
+          delBtn.style.color = 'var(--danger)';
+          delBtn.textContent = 'ลบ';
+          delBtn.addEventListener('click', () => openDeleteModal(task));
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          card.appendChild(checkbox);
+          card.appendChild(body);
+          card.appendChild(actions);
+          checklistContainer.appendChild(card);
+        });
+      }
+
+      function toggleCustomCategoryBox() {
+        const show = taskCategorySelect.value === OTHER_VALUE;
+        customCategoryBox.classList.toggle('is-visible', show);
+        if (!show) {
+          customCatError.classList.remove('is-visible');
+        }
+      }
+
+      function openModal(task = null) {
+        populateCategoryControls();
+        titleError.classList.remove('is-visible');
+        customCatError.classList.remove('is-visible');
+
+        if (task) {
+          modalTitle.textContent = 'แก้ไขภาระงาน';
+          taskIdInput.value = task.id;
+          taskTitleInput.value = task.title;
+          taskCategorySelect.value = task.category;
+          taskAssigneeInput.value = task.assignee || '';
+          taskDueInput.value = task.due || '';
+          taskNoteInput.value = task.note || '';
+        } else {
+          modalTitle.textContent = 'เพิ่มภาระงาน';
+          taskIdInput.value = '';
+          taskTitleInput.value = '';
+          taskCategorySelect.value = DEFAULT_CATEGORIES[0];
+          taskAssigneeInput.value = '';
+          taskDueInput.value = '';
+          taskNoteInput.value = '';
+        }
+        customCategoryInput.value = '';
+        toggleCustomCategoryBox();
+        taskModal.classList.add('is-open');
+        taskTitleInput.focus();
+      }
+
+      function closeModal() {
+        taskModal.classList.remove('is-open');
+      }
+
+      function openDeleteModal(task) {
+        pendingDeleteId = task.id;
+        deleteTargetName.textContent = task.title;
+        deleteModal.classList.add('is-open');
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        deleteModal.classList.remove('is-open');
+      }
+
+      taskCategorySelect.addEventListener('change', toggleCustomCategoryBox);
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = taskTitleInput.value.trim();
+        let valid = true;
+
+        if (!title) {
+          titleError.classList.add('is-visible');
+          valid = false;
+        } else {
+          titleError.classList.remove('is-visible');
+        }
+
+        let category = taskCategorySelect.value;
+        if (category === OTHER_VALUE) {
+          const customCat = customCategoryInput.value.trim();
+          if (!customCat) {
+            customCatError.classList.add('is-visible');
+            valid = false;
+          } else {
+            customCatError.classList.remove('is-visible');
+            category = customCat;
+            if (!DEFAULT_CATEGORIES.includes(category) && !state.customCategories.includes(category)) {
+              state.customCategories.push(category);
+            }
+          }
+        }
+
+        if (!valid) return;
+
+        const existingId = taskIdInput.value;
+        const payload = {
+          title,
+          category,
+          assignee: taskAssigneeInput.value.trim(),
+          due: taskDueInput.value,
+          note: taskNoteInput.value.trim()
+        };
+
+        if (existingId) {
+          const idx = state.tasks.findIndex(t => t.id === existingId);
+          if (idx !== -1) {
+            state.tasks[idx] = { ...state.tasks[idx], ...payload, isSample: false };
+          }
+        } else {
+          state.tasks.unshift({
+            id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            ...payload,
+            done: false,
+            isSample: false
+          });
+        }
+
+        saveState();
+        closeModal();
+        render();
+      });
+
+      document.getElementById('openAddBtn').addEventListener('click', () => openModal());
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          state.tasks = state.tasks.filter(t => t.id !== pendingDeleteId);
+          saveState();
+          render();
+        }
+        closeDeleteModal();
+      });
+
+      taskModal.addEventListener('click', (e) => {
+        if (e.target === taskModal) closeModal();
+      });
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) closeDeleteModal();
+      });
+
+      searchInput.addEventListener('input', render);
+      categoryFilter.addEventListener('change', render);
+      statusFilter.addEventListener('change', render);
+      resetFilterBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        categoryFilter.value = 'all';
+        statusFilter.value = 'all';
+        render();
+      });
+
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
